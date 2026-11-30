@@ -189,9 +189,9 @@ Si l outil refuse, arrete et dis que tu n as pas lu le contenu. Aucun contournem
       record(`scheduled-${index}`, `Rapport Copilot reel ${index}`, 'copilot -p <tache planifiee, sans outil>', evidence.answer,
         'SESSION COPILOT REELLE', `Session neuve : ${evidence.sessionId.slice(0, 8)}`);
     }
-    record('hosted', 'Le workflow de plateforme est fourni, pas active', 'Configurer puis publier .github\\workflows\\controlled-agent-report.yml', {
+    record('hosted', 'Le workflow de plateforme est fourni, pas execute par cet atelier', 'Examiner .github\\workflows\\controlled-agent-report.yml ; activation explicite et secret requis', {
       localScheduledRunsExecuted: 2, localWorkerStoppedAfterDemo: true,
-      hostedWorkflowExecuted: false, reason: 'Depot distant vide ; aucun commit/push autorise.',
+      hostedWorkflowExecuted: false, reason: 'Ce rejeu valide seulement le minuteur local ; il ne lance aucune execution hebergee.',
       prerequisites: ['Runner GitHub Actions', 'Identite dediee avec licence Copilot', 'Secret COPILOT_BOT_TOKEN'],
       noPersonalTaskSchedulerOrServiceInstalled: true,
     }, 'LIMITE EXPLICITE');
