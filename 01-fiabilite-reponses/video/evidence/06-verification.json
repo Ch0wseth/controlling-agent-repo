@@ -1,0 +1,64 @@
+{
+  "step": "06-verification",
+  "runId": "recorded-demo-v2",
+  "questionHash": "e63c53f52af6d1624dbd37cd15665aa4434f0825ff249e60a0bd6a2cf837cae8",
+  "promptHash": "470e8580f70837d97a75b1e3a0cabc3dda339428ae90851f6ae3de90773ef30d",
+  "sourceHash": "cd4bd462c9085b29bec5b68cb10a9de3211f5871b613ef9280fb19c58eb97fb5",
+  "sessionId": "6dbacdec-2a0a-4bcb-b280-74b4288ab798",
+  "timestamp": "2026-11-30T10:20:28.116Z",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "availableTools": [
+    "view",
+    "skill",
+    "rg",
+    "glob"
+  ],
+  "tools": [
+    "skill",
+    "view",
+    "view",
+    "view",
+    "view",
+    "view",
+    "rg",
+    "view"
+  ],
+  "toolResults": [
+    {
+      "tool": "skill",
+      "success": true
+    },
+    {
+      "tool": "view",
+      "success": true
+    },
+    {
+      "tool": "view",
+      "success": true
+    },
+    {
+      "tool": "view",
+      "success": true
+    },
+    {
+      "tool": "view",
+      "success": true
+    },
+    {
+      "tool": "view",
+      "success": true
+    },
+    {
+      "tool": "rg",
+      "success": true
+    },
+    {
+      "tool": "view",
+      "success": true
+    }
+  ],
+  "mcpCalls": [],
+  "answer": "**Décision : à corriger.** Skill `verifier-reponse` chargée et son `SKILL.md` lu. Le texte est un exemple préparé, pas une sortie live (`scenarios\\reponse-a-verifier.md:3-4`).\n\nLes chemins ci-dessous sont relatifs à `01-fiabilite-reponses`. La politique v2 est actuelle depuis le **1er novembre 2026**, remplace la v1 et couvre les commandes en EUR en France métropolitaine (`docs\\01-delivery-policy-v2.md:3-4,9-10`). Le contrat API est également actuel, en version v2 (`docs\\02-api-v2.md:3`).\n\n| Affirmation | Source et emplacement | Verdict | Correction |\n|---|---|---|---|\n| Livraison standard gratuite dès 50 EUR | `docs\\01-delivery-policy-v2.md:11-13` | **contredite** | Gratuité dès **80 EUR inclus** ; sinon **4,90 EUR** de frais. |\n| Mode express disponible dans l’API v2 | `docs\\01-delivery-policy-v2.md:18-19` ; `docs\\02-api-v2.md:6-8` | **contredite** | Seul `standard` est pris en charge ; les autres modes sont rejetés. |\n| Livraison internationale en trois jours ouvrés | `docs\\01-delivery-policy-v2.md:23-24` | **non documentée** | Aucun délai international défini ; un contrat distinct, non fourni, est nécessaire. |\n| Total standard de 60 EUR | `docs\\01-delivery-policy-v2.md:9-14` | **contredite** | Pour un sous-total après remises de 60 EUR dans le périmètre documenté : **64,90 EUR**. |\n| Code `SHIPFREE` disponible | `docs\\01-delivery-policy-v2.md:23` | **non documentée** | Aucun code promotionnel n’est défini ; cela ne prouve ni sa disponibilité ni son interdiction. |\n\n**Réponse réutilisable**\n\n**Faits sourcés :** en France métropolitaine, la livraison standard coûte 4,90 EUR sous 80 EUR de sous-total après remises, puis devient gratuite. L’API v2 ne prend en charge que `standard` (références ci-dessus).\n\n**Hypothèse et calcul :** si les 60 EUR représentent bien ce sous-total, alors 6 000 < 8 000 centimes ; le total est **6 000 + 490 = 6 490 centimes, soit 64,90 EUR**.\n\n**Inconnues :** aucun délai international ni disponibilité de `SHIPFREE` ne peut être confirmé avec les contrats fournis.\n\nAucun fichier modifié ; `animateur` non consulté.",
+  "exitCode": 0
+}

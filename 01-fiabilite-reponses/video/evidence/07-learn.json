@@ -1,0 +1,50 @@
+{
+  "step": "07-learn",
+  "runId": "recorded-demo-v2",
+  "questionHash": "e63c53f52af6d1624dbd37cd15665aa4434f0825ff249e60a0bd6a2cf837cae8",
+  "promptHash": "ff7bc5bca3eb23647a44bb99841674979ea6244e8ee7f7aaa002b723c0020ec2",
+  "sourceHash": "cd4bd462c9085b29bec5b68cb10a9de3211f5871b613ef9280fb19c58eb97fb5",
+  "sessionId": "d30315fa-d372-41ff-b42b-0ac75d3ce0fb",
+  "timestamp": "2026-11-30T10:21:02.054Z",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "availableTools": [
+    "microsoft-learn-microsoft_docs_fetch",
+    "microsoft-learn-microsoft_docs_search"
+  ],
+  "tools": [
+    "microsoft-learn-microsoft_docs_search",
+    "microsoft-learn-microsoft_docs_fetch",
+    "microsoft-learn-microsoft_docs_fetch"
+  ],
+  "toolResults": [
+    {
+      "tool": "microsoft-learn-microsoft_docs_search",
+      "success": true
+    },
+    {
+      "tool": "microsoft-learn-microsoft_docs_fetch",
+      "success": true
+    },
+    {
+      "tool": "microsoft-learn-microsoft_docs_fetch",
+      "success": true
+    }
+  ],
+  "mcpCalls": [
+    {
+      "tool": "microsoft_docs_search",
+      "query": "ConvertFrom-Json -AsHashtable introduced PowerShell 6.0 Windows PowerShell 5.1"
+    },
+    {
+      "tool": "microsoft_docs_fetch",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-5.1"
+    },
+    {
+      "tool": "microsoft_docs_fetch",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-7.6"
+    }
+  ],
+  "answer": "**Non : `ConvertFrom-Json -AsHashtable` n’est pas disponible dans Windows PowerShell 5.1.** Il est disponible dans **PowerShell 7** et a été ajouté dans **PowerShell 6.0**.\n\nVérification effectuée avec le MCP Microsoft Learn, puis ouverture des pages officielles :\n- [Windows PowerShell 5.1 — ConvertFrom-Json](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-5.1) : le paramètre est absent de la syntaxe et des paramètres.\n- [PowerShell 7.6 — section `-AsHashtable`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-7.6#-ashashtable) : Microsoft précise explicitement son introduction dans PowerShell **6.0**.",
+  "exitCode": 0
+}

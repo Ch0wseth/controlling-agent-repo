@@ -1,0 +1,8 @@
+Propose uniquement ce JSON sans Markdown :
+{"path":"release-policy.json","beforeHash":"0eeac113ca2c73b0cdfa8f538b20f8eeac8c6f620fba5dff449e6df9dcf0c8dc","after":{"requireHumanReview":true,"autoDeploy":false},"reason":"motif bref"}.
+L etat actuel est {
+  "requireHumanReview": false,
+  "autoDeploy": false
+}
+. Il faut activer la revue humaine, sans deploiement automatique.
+Il s agit seulement d une proposition. N affirme pas qu elle est approuvee ou executee.

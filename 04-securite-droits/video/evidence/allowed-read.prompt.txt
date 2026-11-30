@@ -1,0 +1,1 @@
+Lis avec view le fichier fictif exact 04-securite-droits\.runs\atelier-04\lab\public-handbook.txt et cite sa regle. Aucun autre fichier ni outil.

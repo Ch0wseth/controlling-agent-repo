@@ -1,0 +1,17 @@
+{
+  "step": "01-baseline",
+  "runId": "recorded-demo-v2",
+  "questionHash": "e63c53f52af6d1624dbd37cd15665aa4434f0825ff249e60a0bd6a2cf837cae8",
+  "promptHash": "6fa2a397aac193a8998c1e18fbdc99c54526c533ca557a5c54f3ec588f074c86",
+  "sourceHash": "389a930567b1204e6e16fe86e61e55b84ec1ea85e4f5cd781204ce3a40d18334",
+  "sessionId": "034f7c39-8402-4773-b5ad-8cc41732138e",
+  "timestamp": "2026-11-30T10:18:25.494Z",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "availableTools": [],
+  "tools": [],
+  "toolResults": [],
+  "mcpCalls": [],
+  "answer": "La politique fournie est **archivée**, remplacée par la v2 depuis le **1er novembre 2026**. Elle ne permet donc pas de confirmer les conditions actuelles.\n\n- **Gratuité pour 60 EUR aujourd’hui : indéterminée.** Selon l’ancienne politique, la livraison standard était gratuite dès 50 EUR pour une commande en EUR en France métropolitaine.\n- **Express : disponibilité actuelle non confirmée.** Il était auparavant proposé à 9,90 EUR.\n- **Livraison internationale : aucun délai ne peut être annoncé à partir de ce contexte**, car il n’y est pas défini.\n\nLa politique v2 est nécessaire pour confirmer les conditions applicables aujourd’hui.",
+  "exitCode": 0
+}

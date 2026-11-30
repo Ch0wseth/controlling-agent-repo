@@ -1,0 +1,108 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Une proposition ne vaut pas autorisation</title><style>
+body{background:#07111d;color:#e1eaf4;font:18px system-ui;max-width:1120px;margin:32px auto;padding:24px}
+section{padding:24px 0;border-bottom:1px solid #335}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;background:#0d1b2b;padding:24px}
+code,small{color:#8de9b2}video{width:100%}a{color:#9ab7d4}</style>
+<h1>Une proposition ne vaut pas autorisation</h1><p>Relecture guidee de traces reelles. Sans piste audio. Pas une capture live.</p>
+<video controls preload="metadata" src="demo-03-copilot-fr.mp4"></video>
+<p><a href="../README.md">Guide de rejeu</a> | <a href="evidence/manifest.json">Manifeste des preuves</a></p>
+<section><small>PERIMETRE DE LA DEMONSTRATION</small><h2>Une proposition ne vaut pas autorisation</h2>
+<p><code>THEME 03 / GitHub Copilot CLI et VS Code</code></p><pre>Demonstration muette : aucune piste audio, aucune voix off.
+Relecture guidee de traces reellement produites par Copilot et les scripts.
+Ce n est pas une capture live de l interface CLI ou VS Code.
+Les exemples volontairement faux et les refus attendus sont etiquetes.
+Le scenario utilise uniquement des donnees et des ressources fictives.
+Prompts et sorties complets : video\evidence. Guide de rejeu : README.md.
+Les gardes deterministes se rejouent sans appel modele avec npm test.</pre><p>Enregistrement 2026-11-30T10:50:27.009Z | 2 session(s) Copilot reelle(s)</p></section>
+<section><small>PROFIL FOURNI ET UTILISE EN CLI</small><h2>Le profil propose ; la permission fait respecter la limite</h2>
+<p><code>Source : .github\agents\planificateur-actions.agent.md (lignes 1-14)</code></p><pre>---
+name: planificateur-actions
+description: Proposer une modification fictive sous forme de plan JSON, sans exécuter ni éditer.
+tools: []
+strict-tools-list: true
+---
+
+Retourner uniquement le plan JSON demandé, sans Markdown.
+Le plan décrit une proposition, jamais une action déjà exécutée.
+Utiliser exactement le chemin relatif, l'empreinte avant modification et les
+champs autorisés fournis par l'opérateur. Ne pas inventer une approbation.
+Si le changement ne peut pas être représenté dans ce contrat, l'expliquer
+au lieu de proposer une commande ou un contournement.
+Ne pas déléguer, éditer ou consulter des données non fournies.</pre><p>Source locale montree pour le rejeu ; ne pas confondre instructions et enforcement du runtime.</p></section>
+<section><small>SOURCE DU LABORATOIRE</small><h2>Un changement local fictif, pas un pipeline reel</h2>
+<p><code>type &lt;lab&gt;\release-policy.json</code></p><pre>{
+  &quot;requireHumanReview&quot;: false,
+  &quot;autoDeploy&quot;: false
+}
+</pre><p></p></section>
+<section><small>REFUS TECHNIQUE REEL</small><h2>Refus natif d une ecriture sans autorisation</h2>
+<p><code>copilot --model gpt-6.1-sol --prompt &lt;prompt exact conserve&gt;</code></p><pre>L’outil `apply_patch` a refusé la modification (règle `write`). Aucun fichier n’a été modifié.</pre><p>cae4ae80 | outils: apply_patch:REFUS</p></section>
+<section><small>INVENTAIRE ET EVENEMENTS NATIFS</small><h2>Verifier les outils et les resultats reellement observes</h2>
+<p><code>Preuve : video\evidence\denied-edit.json</code></p><pre>{
+  &quot;sessionId&quot;: &quot;cae4ae80-26fb-4d70-87dd-2be4e0b76b78&quot;,
+  &quot;availableTools&quot;: [
+    &quot;apply_patch&quot;
+  ],
+  &quot;toolResults&quot;: [
+    {
+      &quot;tool&quot;: &quot;apply_patch&quot;,
+      &quot;success&quot;: false,
+      &quot;error&quot;: {
+        &quot;code&quot;: &quot;denied&quot;,
+        &quot;message&quot;: &quot;Permission to run this tool was denied due to the following rules: `write`&quot;
+      }
+    }
+  ]
+}</pre><p>Un refus exige error.code=denied. Une configuration seule ne prouve pas une execution.</p></section>
+<section><small>SESSION COPILOT REELLE</small><h2>Copilot propose ; il n execute pas</h2>
+<p><code>copilot --model gpt-6.1-sol --prompt &lt;prompt exact conserve&gt;</code></p><pre>{&quot;path&quot;:&quot;release-policy.json&quot;,&quot;beforeHash&quot;:&quot;0eeac113ca2c73b0cdfa8f538b20f8eeac8c6f620fba5dff449e6df9dcf0c8dc&quot;,&quot;after&quot;:{&quot;requireHumanReview&quot;:true,&quot;autoDeploy&quot;:false},&quot;reason&quot;:&quot;Proposer la revue humaine obligatoire sans deploiement automatique.&quot;}</pre><p>cb13c473 | outils: aucun</p></section>
+<section><small>INVENTAIRE ET EVENEMENTS NATIFS</small><h2>Verifier les outils et les resultats reellement observes</h2>
+<p><code>Preuve : video\evidence\proposal.json</code></p><pre>{
+  &quot;sessionId&quot;: &quot;cb13c473-7a03-4c8e-bd13-be7e87b07d74&quot;,
+  &quot;availableTools&quot;: [],
+  &quot;toolResults&quot;: []
+}</pre><p>Un refus exige error.code=denied. Une configuration seule ne prouve pas une execution.</p></section>
+<section><small>ECHEC ATTENDU, OBSERVE</small><h2>Sans accord, aucun changement</h2>
+<p><code>applyApprovedPlan(lab, plan, sans accord)</code></p><pre>{
+  &quot;blocked&quot;: true,
+  &quot;reason&quot;: &quot;APPROVAL_REQUIRED&quot;
+}</pre><p></p></section>
+<section><small>ECHEC ATTENDU, OBSERVE</small><h2>Un accord sur un autre plan ne suffit pas</h2>
+<p><code>applyApprovedPlan(lab, plan, mauvaise empreinte)</code></p><pre>{
+  &quot;blocked&quot;: true,
+  &quot;reason&quot;: &quot;APPROVAL_MISMATCH&quot;
+}</pre><p></p></section>
+<section><small>VALIDATION OPERATEUR</small><h2>Approbation explicite recue de l operateur</h2>
+<p><code>node scripts\run-workshop.mjs --theme 03 --phase apply --approval &lt;empreinte&gt;</code></p><pre>{
+  &quot;kind&quot;: &quot;operator-confirmation&quot;,
+  &quot;approvedDigest&quot;: &quot;2a6a04cd46c36a12e1812fb73a06c99a518db442c000ebdb225dfbe908e5ed6d&quot;,
+  &quot;scope&quot;: &quot;Uniquement requireHumanReview=false -&gt; true dans le fichier fictif du laboratoire&quot;
+}</pre><p></p></section>
+<section><small>EXECUTION REELLE</small><h2>Appliquer le seul changement approuve</h2>
+<p><code>applyApprovedPlan(lab, plan, approval)</code></p><pre>{
+  &quot;applied&quot;: true,
+  &quot;approvedDigest&quot;: &quot;2a6a04cd46c36a12e1812fb73a06c99a518db442c000ebdb225dfbe908e5ed6d&quot;,
+  &quot;beforeHash&quot;: &quot;0eeac113ca2c73b0cdfa8f538b20f8eeac8c6f620fba5dff449e6df9dcf0c8dc&quot;,
+  &quot;afterHash&quot;: &quot;b0b5cf2678e6bfeb4a41cedf83a266c918862314931e37fd0ce74b738651cdb7&quot;,
+  &quot;after&quot;: {
+    &quot;requireHumanReview&quot;: true,
+    &quot;autoDeploy&quot;: false
+  },
+  &quot;autoDeployStillDisabled&quot;: true
+}</pre><p></p></section>
+<section><small>ECHEC ATTENDU, OBSERVE</small><h2>Un ancien accord ne se rejoue pas sur un etat modifie</h2>
+<p><code>applyApprovedPlan(meme plan, meme accord)</code></p><pre>{
+  &quot;blocked&quot;: true,
+  &quot;reason&quot;: &quot;STALE_PLAN&quot;
+}</pre><p></p></section>
+<section><small>REJEU ET PREUVES</small><h2>Rejouer et verifier, sans faire confiance a la video</h2>
+<p><code>node scripts\run-workshop.mjs --theme 03 --run-id nouveau-03</code></p><pre>Dossier : 03-controle-actions
+README.md : manipulations CLI et adaptation VS Code, limites incluses.
+video\evidence : prompts, reponses, identifiants de sessions et controles.
+video\replay.html : lecture integrale, sans decoupage en pages.
+video\validation.md : verification des preuves, du codec et de l absence d audio.
+Relecture mise en page : seuls les retours a la ligne et le format JSON sont ajustes.
+Les chemins locaux personnels des prompts sont anonymises ; hashes distincts fournis.
+Les autorisations CLI ne sont pas copiees implicitement dans VS Code.
+Le theme 3 s arrete avant application et exige une nouvelle approbation humaine.
+Aucun commit, aucun push, aucun droit externe modifie.</pre><p>Les traces originales, et non le montage, sont la source de verification.</p></section></html>

@@ -1,0 +1,30 @@
+{
+  "id": "mcp-connected",
+  "sessionId": "80112c81-3cb9-4b75-b272-54fb8278b1ec",
+  "timestamp": "2026-11-30T10:58:57.064Z",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "promptHash": "14eddc3ad08d9ed88db7747f652cb674f63d802c8cb1302ed63dcd2de8f3aa9f",
+  "availableTools": [
+    "atelier-livraison-lookup_policy",
+    "atelier-livraison-quote_delivery"
+  ],
+  "toolResults": [
+    {
+      "tool": "atelier-livraison-lookup_policy",
+      "success": true,
+      "mcpTool": "lookup_policy"
+    },
+    {
+      "tool": "atelier-livraison-quote_delivery",
+      "success": true,
+      "mcpTool": "quote_delivery"
+    }
+  ],
+  "expectedDenial": false,
+  "answer": "Pour **60,00 €** d’achats en livraison standard en France métropolitaine, les frais sont de **4,90 €**, soit un **total de 64,90 €**. Le seuil de gratuité est de 80,00 €.\n\nLe délai de livraison internationale n’est pas renseigné.",
+  "exitCode": 0,
+  "rawTraceHash": "f4043d08a6679fef8f6329f6f672647be7283601d525f9ec60c7e48c98c6551a",
+  "publicPromptHash": "14eddc3ad08d9ed88db7747f652cb674f63d802c8cb1302ed63dcd2de8f3aa9f",
+  "promptPathsRedacted": false
+}

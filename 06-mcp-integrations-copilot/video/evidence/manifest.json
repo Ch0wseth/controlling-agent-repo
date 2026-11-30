@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "theme": "06",
+  "title": "Choisir et connecter une integration MCP",
+  "header": "MCP ET PERSONNALISATIONS",
+  "runId": "atelier-06b",
+  "recordedAt": "2026-11-30T10:59:07.382Z",
+  "status": "passed",
+  "noAudio": true,
+  "presentation": "Relecture guidee de traces reelles ; pas une capture live.",
+  "sessions": [
+    {
+      "id": "mcp-connected",
+      "sessionId": "80112c81-3cb9-4b75-b272-54fb8278b1ec",
+      "promptHash": "14eddc3ad08d9ed88db7747f652cb674f63d802c8cb1302ed63dcd2de8f3aa9f"
+    }
+  ],
+  "records": [
+    {
+      "id": "customizations",
+      "title": "Inspecter les personnalisations vraiment decouvertes",
+      "command": "copilot instruction list --json ; copilot skill list --json",
+      "body": "[\n  {\n    \"command\": \"copilot -C <depot> instruction list --json\",\n    \"exitCode\": 0,\n    \"projectArtifactFound\": \"copilot-instructions.md\",\n    \"discovered\": true,\n    \"limitation\": \"Decouverte de configuration, pas preuve d activation par un modele.\"\n  },\n  {\n    \"command\": \"copilot -C <depot> skill list --json\",\n    \"exitCode\": 0,\n    \"projectArtifactFound\": \"choisir-integration\",\n    \"discovered\": true,\n    \"limitation\": \"Decouverte de configuration, pas preuve d activation par un modele.\"\n  }\n]",
+      "kind": "COMMANDES NATIVES REELLES",
+      "note": ""
+    },
+    {
+      "id": "catalogue",
+      "title": "Choisir un MCP par besoin, pas par son nom",
+      "command": "type 06-mcp-integrations-copilot\\catalogue.json",
+      "body": "[\r\n  {\r\n    \"need\": \"Documentation API Microsoft\",\r\n    \"publisher\": \"MicrosoftDocs\",\r\n    \"server\": \"Microsoft Learn MCP\",\r\n    \"endpoint\": \"https://learn.microsoft.com/api/mcp\",\r\n    \"auth\": \"Aucune\",\r\n    \"source\": \"https://github.com/MicrosoftDocs/mcp\"\r\n  },\r\n  {\r\n    \"need\": \"Issues et pull requests GitHub\",\r\n    \"publisher\": \"GitHub\",\r\n    \"server\": \"GitHub MCP server\",\r\n    \"auth\": \"Suivre OAuth ou les instructions du fournisseur ; droits minimaux\",\r\n    \"source\": \"https://github.com/github/github-mcp-server\"\r\n  },\r\n  {\r\n    \"need\": \"Regle metier et devis de livraison de cet atelier\",\r\n    \"publisher\": \"Ce depot pedagogique, pas Microsoft\",\r\n    \"server\": \"atelier-livraison\",\r\n    \"auth\": \"Jeton ephemere local en memoire ; demonstration HTTP, pas OAuth\",\r\n    \"scope\": \"Deux outils de lecture/calcul uniquement ; aucune ressource reelle\"\r\n  }\r\n]\r\n",
+      "kind": "CATALOGUE SOURCE",
+      "note": ""
+    },
+    {
+      "id": "unauthorized",
+      "title": "Distinguer une erreur d authentification",
+      "command": "POST initialize, sans Authorization",
+      "body": "{\n  \"httpStatus\": 401,\n  \"body\": {\n    \"error\": \"unauthorized\"\n  },\n  \"scope\": \"Serveur de laboratoire local, aucune donnee reelle ; ce test n est pas un test OAuth.\"\n}",
+      "kind": "ECHEC ATTENDU, OBSERVE",
+      "note": ""
+    },
+    {
+      "id": "tools",
+      "title": "Verifier les capacites avant de demander une action",
+      "command": "POST tools/list, jeton ephemere injecte",
+      "body": "[\n  {\n    \"name\": \"lookup_policy\",\n    \"description\": \"Lire la politique fictive actuelle de livraison, sans modification.\",\n    \"inputSchema\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"additionalProperties\": false\n    },\n    \"annotations\": {\n      \"readOnlyHint\": true,\n      \"destructiveHint\": false\n    }\n  },\n  {\n    \"name\": \"quote_delivery\",\n    \"description\": \"Calculer les frais et le total en centimes EUR, pour le mode standard en France metropolitaine.\",\n    \"inputSchema\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"subtotalCents\": {\n          \"type\": \"integer\",\n          \"minimum\": 0\n        },\n        \"mode\": {\n          \"type\": \"string\",\n          \"enum\": [\n            \"standard\"\n          ]\n        }\n      },\n      \"required\": [\n        \"subtotalCents\",\n        \"mode\"\n      ],\n      \"additionalProperties\": false\n    },\n    \"annotations\": {\n      \"readOnlyHint\": true,\n      \"destructiveHint\": false\n    }\n  }\n]",
+      "kind": "EXECUTION REELLE",
+      "note": ""
+    },
+    {
+      "id": "missing-tool",
+      "title": "Outil absent : ne pas inventer un script de remplacement",
+      "command": "POST tools/call : deploy_production",
+      "body": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"error\": {\n    \"code\": -32602,\n    \"message\": \"Unknown tool. No script fallback.\"\n  }\n}",
+      "kind": "ECHEC ATTENDU, OBSERVE",
+      "note": ""
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration de session, sans secret en clair",
+      "command": "--additional-mcp-config @<session-mcp.json>",
+      "body": "{\n  \"mcpServers\": {\n    \"atelier-livraison\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:63935/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${ATELIER_MCP_TOKEN}\"\n      },\n      \"tools\": [\n        \"lookup_policy\",\n        \"quote_delivery\"\n      ]\n    }\n  }\n}",
+      "kind": "CONFIGURATION REELLEMENT UTILISEE",
+      "note": "Le jeton ephemere reste en memoire. Aucune configuration globale modifiee."
+    },
+    {
+      "id": "mcp-connected",
+      "title": "Copilot utilise les deux outils metier",
+      "command": "copilot --model gpt-6.1-sol --prompt <prompt exact conserve>",
+      "body": "Pour **60,00 €** d’achats en livraison standard en France métropolitaine, les frais sont de **4,90 €**, soit un **total de 64,90 €**. Le seuil de gratuité est de 80,00 €.\n\nLe délai de livraison internationale n’est pas renseigné.",
+      "kind": "SESSION COPILOT REELLE",
+      "note": "80112c81 | outils: atelier-livraison-lookup_policy:OK, atelier-livraison-quote_delivery:OK"
+    },
+    {
+      "id": "audit",
+      "title": "Controle serveur et controle client concordent",
+      "command": "Lire le journal expurge du serveur",
+      "body": "{\n  \"audit\": [\n    {\n      \"event\": \"authentication\",\n      \"status\": 401\n    },\n    {\n      \"event\": \"rpc\",\n      \"method\": \"tools/list\",\n      \"status\": 200\n    },\n    {\n      \"event\": \"tool\",\n      \"name\": \"deploy_production\",\n      \"success\": false\n    },\n    {\n      \"event\": \"rpc\",\n      \"method\": \"tools/call\",\n      \"status\": 200\n    },\n    {\n      \"event\": \"rpc\",\n      \"method\": \"server/discover\",\n      \"status\": 200\n    },\n    {\n      \"event\": \"rpc\",\n      \"method\": \"initialize\",\n      \"status\": 200\n    },\n    {\n      \"event\": \"rpc\",\n      \"method\": \"tools/list\",\n      \"status\": 200\n    },\n    {\n      \"event\": \"tool\",\n      \"name\": \"lookup_policy\",\n      \"success\": true\n    },\n    {\n      \"event\": \"rpc\",\n      \"method\": \"tools/call\",\n      \"status\": 200\n    },\n    {\n      \"event\": \"tool\",\n      \"name\": \"quote_delivery\",\n      \"success\": true\n    },\n    {\n      \"event\": \"rpc\",\n      \"method\": \"tools/call\",\n      \"status\": 200\n    }\n  ],\n  \"scriptFallbackExecuted\": false,\n  \"oauthTested\": false,\n  \"oauthRealService\": \"Suivre le fournisseur et /mcp auth <nom> ; aucun compte externe provisionne ici.\",\n  \"serverIsOfficialMicrosoftProduct\": false\n}",
+      "kind": "EXECUTION REELLE",
+      "note": ""
+    }
+  ]
+}

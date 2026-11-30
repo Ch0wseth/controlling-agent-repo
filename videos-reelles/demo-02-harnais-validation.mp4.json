@@ -1,0 +1,78 @@
+{
+  "status": "complete-real-capture",
+  "theme": "02",
+  "title": "Harnais de validation",
+  "file": "demo-02-harnais-validation.mp4",
+  "actualInteraction": true,
+  "interfaces": [
+    "VS Code Copilot Chat natif",
+    "GitHub Copilot CLI"
+  ],
+  "slides": false,
+  "syntheticInterface": false,
+  "historicalAnswerReplay": false,
+  "audioStreams": 0,
+  "playbackSpeed": 1,
+  "encodedDurationSeconds": 195.583333,
+  "edits": "Hard cuts between genuine live clips. Original typing, model generation and execution retained at real speed.",
+  "scenario": "Fictional workshop data; live prompts and executions, not replayed historical answers.",
+  "fullDecode": "pass",
+  "codec": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "24/1"
+  },
+  "sha256": "8442f92f6b7bfe469fd36b7eaf7b9260c90766a9acdda7ac2d00957384fd7d52",
+  "sections": [
+    {
+      "title": "VS Code Copilot Chat natif",
+      "startSeconds": 0,
+      "endSeconds": 56.912,
+      "capture": "theme-02-chat",
+      "sourceManifestSha256": "41227617284ee74c067f550fd420bc45233a74866812ef056b069770fc2be3c4",
+      "originalDurationSeconds": 56.912,
+      "retainedRanges": [
+        [
+          0,
+          56.912
+        ]
+      ],
+      "originalFrameCount": 504,
+      "usedFrames": 504
+    },
+    {
+      "title": "Copilot CLI interactif",
+      "startSeconds": 56.912,
+      "endSeconds": 98.268,
+      "capture": "theme-02-cli",
+      "sourceManifestSha256": "d4d47cd2fb71217c5fdcd82b42aadba5276f8a3d5fa68b2418639e1361941c4c",
+      "originalDurationSeconds": 41.356,
+      "retainedRanges": [
+        [
+          0,
+          41.356
+        ]
+      ],
+      "originalFrameCount": 48,
+      "usedFrames": 48
+    },
+    {
+      "title": "Execution du harnais sur sorties reelles",
+      "startSeconds": 98.268,
+      "endSeconds": 195.595,
+      "capture": "theme-02-harnais",
+      "sourceManifestSha256": "d4cfe8c549fb8bfd020e5fe0ffa060bced26e8ed7412fd07084656e9a79165f7",
+      "originalDurationSeconds": 97.327,
+      "retainedRanges": [
+        [
+          0,
+          97.327
+        ]
+      ],
+      "originalFrameCount": 609,
+      "usedFrames": 609
+    }
+  ]
+}

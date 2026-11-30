@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "atelier-livraison": {
+      "type": "http",
+      "url": "http://127.0.0.1:38383/mcp",
+      "headers": {"Authorization": "Bearer ${ATELIER_MCP_TOKEN}"},
+      "tools": ["lookup_policy", "quote_delivery"]
+    }
+  }
+}

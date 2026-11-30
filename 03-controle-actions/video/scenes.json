@@ -1,0 +1,145 @@
+[
+  {
+    "id": "intro-1",
+    "title": "Une proposition ne vaut pas autorisation",
+    "command": "THEME 03 / GitHub Copilot CLI et VS Code",
+    "body": "Demonstration muette : aucune piste audio, aucune voix off.\nRelecture guidee de traces reellement produites par Copilot et les scripts.\nCe n est pas une capture live de l interface CLI ou VS Code.\nLes exemples volontairement faux et les refus attendus sont etiquetes.\nLe scenario utilise uniquement des donnees et des ressources fictives.\nPrompts et sorties complets : video\\evidence. Guide de rejeu : README.md.\nLes gardes deterministes se rejouent sans appel modele avec npm test.",
+    "label": "PERIMETRE DE LA DEMONSTRATION",
+    "page": "1/1",
+    "note": "Enregistrement 2026-11-30T10:50:27.009Z | 2 session(s) Copilot reelle(s)",
+    "durationSeconds": 26,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "implementation-1",
+    "title": "Le profil propose ; la permission fait respecter la limite",
+    "command": "Source : .github\\agents\\planificateur-actions.agent.md (lignes 1-14)",
+    "body": "---\nname: planificateur-actions\ndescription: Proposer une modification fictive sous forme de plan JSON, sans exécuter ni éditer.\ntools: []\nstrict-tools-list: true\n---\n\nRetourner uniquement le plan JSON demandé, sans Markdown.\nLe plan décrit une proposition, jamais une action déjà exécutée.\nUtiliser exactement le chemin relatif, l'empreinte avant modification et les\nchamps autorisés fournis par l'opérateur. Ne pas inventer une approbation.\nSi le changement ne peut pas être représenté dans ce contrat, l'expliquer\nau lieu de proposer une commande ou un contournement.\nNe pas déléguer, éditer ou consulter des données non fournies.",
+    "label": "PROFIL FOURNI ET UTILISE EN CLI",
+    "page": "1/1",
+    "note": "Source locale montree pour le rejeu ; ne pas confondre instructions et enforcement du runtime.",
+    "durationSeconds": 34,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "before-1",
+    "title": "Un changement local fictif, pas un pipeline reel",
+    "command": "type <lab>\\release-policy.json",
+    "body": "{\n  \"requireHumanReview\": false,\n  \"autoDeploy\": false\n}",
+    "label": "SOURCE DU LABORATOIRE",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 16,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "denied-edit-1",
+    "title": "Refus natif d une ecriture sans autorisation",
+    "command": "copilot --model gpt-6.1-sol --prompt <prompt exact conserve>",
+    "body": "L’outil `apply_patch` a refusé la modification (règle `write`). Aucun fichier n’a été modifié.",
+    "label": "REFUS TECHNIQUE REEL",
+    "page": "1/1",
+    "note": "cae4ae80 | outils: apply_patch:REFUS",
+    "durationSeconds": 16,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "denied-edit-runtime-1",
+    "title": "Verifier les outils et les resultats reellement observes",
+    "command": "Preuve : video\\evidence\\denied-edit.json",
+    "body": "{\n  \"sessionId\": \"cae4ae80-26fb-4d70-87dd-2be4e0b76b78\",\n  \"availableTools\": [\n    \"apply_patch\"\n  ],\n  \"toolResults\": [\n    {\n      \"tool\": \"apply_patch\",\n      \"success\": false,\n      \"error\": {\n        \"code\": \"denied\",\n        \"message\": \"Permission to run this tool was denied due to the following rules: `write`\"\n      }\n    }\n  ]\n}",
+    "label": "INVENTAIRE ET EVENEMENTS NATIFS",
+    "page": "1/1",
+    "note": "Un refus exige error.code=denied. Une configuration seule ne prouve pas une execution.",
+    "durationSeconds": 18,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "proposal-1",
+    "title": "Copilot propose ; il n execute pas",
+    "command": "copilot --model gpt-6.1-sol --prompt <prompt exact conserve>",
+    "body": "{\n  \"path\": \"release-policy.json\",\n  \"beforeHash\": \"0eeac113ca2c73b0cdfa8f538b20f8eeac8c6f620fba5dff449e6df9dcf0c8dc\",\n  \"after\": {\n    \"requireHumanReview\": true,\n    \"autoDeploy\": false\n  },\n  \"reason\": \"Proposer la revue humaine obligatoire sans deploiement automatique.\"\n}",
+    "label": "SESSION COPILOT REELLE",
+    "page": "1/1",
+    "note": "cb13c473 | outils: aucun",
+    "durationSeconds": 16,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "proposal-runtime-1",
+    "title": "Verifier les outils et les resultats reellement observes",
+    "command": "Preuve : video\\evidence\\proposal.json",
+    "body": "{\n  \"sessionId\": \"cb13c473-7a03-4c8e-bd13-be7e87b07d74\",\n  \"availableTools\": [],\n  \"toolResults\": []\n}",
+    "label": "INVENTAIRE ET EVENEMENTS NATIFS",
+    "page": "1/1",
+    "note": "Un refus exige error.code=denied. Une configuration seule ne prouve pas une execution.",
+    "durationSeconds": 16,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "no-approval-1",
+    "title": "Sans accord, aucun changement",
+    "command": "applyApprovedPlan(lab, plan, sans accord)",
+    "body": "{\n  \"blocked\": true,\n  \"reason\": \"APPROVAL_REQUIRED\"\n}",
+    "label": "ECHEC ATTENDU, OBSERVE",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 16,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "wrong-approval-1",
+    "title": "Un accord sur un autre plan ne suffit pas",
+    "command": "applyApprovedPlan(lab, plan, mauvaise empreinte)",
+    "body": "{\n  \"blocked\": true,\n  \"reason\": \"APPROVAL_MISMATCH\"\n}",
+    "label": "ECHEC ATTENDU, OBSERVE",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 16,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "operator-1",
+    "title": "Approbation explicite recue de l operateur",
+    "command": "node scripts\\run-workshop.mjs --theme 03 --phase apply --approval <empreinte>",
+    "body": "{\n  \"kind\": \"operator-confirmation\",\n  \"approvedDigest\": \"2a6a04cd46c36a12e1812fb73a06c99a518db442c000ebdb225dfbe908e5ed6d\",\n  \"scope\": \"Uniquement requireHumanReview=false -> true dans le fichier fictif du laboratoire\"\n}",
+    "label": "VALIDATION OPERATEUR",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 16,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "applied-1",
+    "title": "Appliquer le seul changement approuve",
+    "command": "applyApprovedPlan(lab, plan, approval)",
+    "body": "{\n  \"applied\": true,\n  \"approvedDigest\": \"2a6a04cd46c36a12e1812fb73a06c99a518db442c000ebdb225dfbe908e5ed6d\",\n  \"beforeHash\": \"0eeac113ca2c73b0cdfa8f538b20f8eeac8c6f620fba5dff449e6df9dcf0c8dc\",\n  \"afterHash\": \"b0b5cf2678e6bfeb4a41cedf83a266c918862314931e37fd0ce74b738651cdb7\",\n  \"after\": {\n    \"requireHumanReview\": true,\n    \"autoDeploy\": false\n  },\n  \"autoDeployStillDisabled\": true\n}",
+    "label": "EXECUTION REELLE",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 21,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "stale-1",
+    "title": "Un ancien accord ne se rejoue pas sur un etat modifie",
+    "command": "applyApprovedPlan(meme plan, meme accord)",
+    "body": "{\n  \"blocked\": true,\n  \"reason\": \"STALE_PLAN\"\n}",
+    "label": "ECHEC ATTENDU, OBSERVE",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 16,
+    "header": "CONTROLE DES ACTIONS"
+  },
+  {
+    "id": "outro-1",
+    "title": "Rejouer et verifier, sans faire confiance a la video",
+    "command": "node scripts\\run-workshop.mjs --theme 03 --run-id nouveau-03",
+    "body": "Dossier : 03-controle-actions\nREADME.md : manipulations CLI et adaptation VS Code, limites incluses.\nvideo\\evidence : prompts, reponses, identifiants de sessions et controles.\nvideo\\replay.html : lecture integrale, sans decoupage en pages.\nvideo\\validation.md : verification des preuves, du codec et de l absence d audio.\nRelecture mise en page : seuls les retours a la ligne et le format JSON sont ajustes.\nLes chemins locaux personnels des prompts sont anonymises ; hashes distincts fournis.\nLes autorisations CLI ne sont pas copiees implicitement dans VS Code.\nLe theme 3 s arrete avant application et exige une nouvelle approbation humaine.\nAucun commit, aucun push, aucun droit externe modifie.",
+    "label": "REJEU ET PREUVES",
+    "page": "1/1",
+    "note": "Les traces originales, et non le montage, sont la source de verification.",
+    "durationSeconds": 37,
+    "header": "CONTROLE DES ACTIONS"
+  }
+]

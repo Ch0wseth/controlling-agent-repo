@@ -1,0 +1,78 @@
+{
+  "status": "complete-real-capture",
+  "theme": "05",
+  "title": "Automatisation supervisee",
+  "file": "demo-05-automatisation.mp4",
+  "actualInteraction": true,
+  "interfaces": [
+    "VS Code Copilot Chat natif",
+    "GitHub Copilot CLI"
+  ],
+  "slides": false,
+  "syntheticInterface": false,
+  "historicalAnswerReplay": false,
+  "audioStreams": 0,
+  "playbackSpeed": 1,
+  "encodedDurationSeconds": 145.666667,
+  "edits": "Hard cuts between genuine live clips. Original typing, model generation and execution retained at real speed.",
+  "scenario": "Fictional workshop data; live prompts and executions, not replayed historical answers.",
+  "fullDecode": "pass",
+  "codec": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "24/1"
+  },
+  "sha256": "b5bb9075464d38efe5f672af1daa42b0322af9be6a51facb5ed304194f73c41d",
+  "sections": [
+    {
+      "title": "VS Code : workflow de plateforme",
+      "startSeconds": 0,
+      "endSeconds": 66.743,
+      "capture": "theme-05-chat",
+      "sourceManifestSha256": "5fba954d75dc5646691f1d45455f0d429f8260845c11f4a31cf78ecd271b7922",
+      "originalDurationSeconds": 66.743,
+      "retainedRanges": [
+        [
+          0,
+          66.743
+        ]
+      ],
+      "originalFrameCount": 658,
+      "usedFrames": 658
+    },
+    {
+      "title": "Copilot CLI interactif",
+      "startSeconds": 66.743,
+      "endSeconds": 108.445,
+      "capture": "theme-05-cli",
+      "sourceManifestSha256": "05e4d9683c191071f5dc95d2de5318389ba9cea2ab39e28c40a3fa1b7cd6c8ef",
+      "originalDurationSeconds": 41.702,
+      "retainedRanges": [
+        [
+          0,
+          41.702
+        ]
+      ],
+      "originalFrameCount": 68,
+      "usedFrames": 68
+    },
+    {
+      "title": "Deux jobs reels et verrou anti-chevauchement",
+      "startSeconds": 108.445,
+      "endSeconds": 145.66,
+      "capture": "theme-05-worker-v2",
+      "sourceManifestSha256": "1a71915202ee6eab0795def42119083349d5beec8725aa9df18fcc10b37944bc",
+      "originalDurationSeconds": 37.215,
+      "retainedRanges": [
+        [
+          0,
+          37.215
+        ]
+      ],
+      "originalFrameCount": 78,
+      "usedFrames": 78
+    }
+  ]
+}

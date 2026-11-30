@@ -1,0 +1,16 @@
+{
+  "id": "scheduled-1",
+  "sessionId": "e06a2c0a-a179-491e-ad9f-df14d582db8c",
+  "timestamp": "2026-11-30T10:50:28.090Z",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "promptHash": "15f52bef892b996187defcba194b1c17593cbe6384f6ead062d32646c366a39b",
+  "availableTools": [],
+  "toolResults": [],
+  "expectedDenial": false,
+  "answer": "{\"application\":\"ContosoShip-lab\",\"pendingChanges\":3,\"failedChecks\":1,\"requiresHumanReview\":true,\"action\":\"report-only\"}",
+  "exitCode": 0,
+  "rawTraceHash": "dfba998006bf4ed75fa1ef039cb179558305870f500370a76c497e20bc9b4168",
+  "publicPromptHash": "15f52bef892b996187defcba194b1c17593cbe6384f6ead062d32646c366a39b",
+  "promptPathsRedacted": false
+}

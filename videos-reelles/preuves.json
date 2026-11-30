@@ -1,0 +1,131 @@
+{
+  "actualLiveInterfaces": true,
+  "noSlides": true,
+  "audioStreams": 0,
+  "theme01": {
+    "comparisonsVerified": true,
+    "sessions": [
+      {
+        "step": "01-baseline",
+        "sessionId": "bb05f79d-ea26-4f9c-b06f-11bd2da292dc",
+        "model": "gpt-6.1-sol",
+        "promptHash": "6fa2a397aac193a8998c1e18fbdc99c54526c533ca557a5c54f3ec588f074c86",
+        "sourceHash": "389a930567b1204e6e16fe86e61e55b84ec1ea85e4f5cd781204ce3a40d18334",
+        "availableTools": []
+      },
+      {
+        "step": "02-recadrage",
+        "sessionId": "d377d1d7-5b46-4ef6-bed8-b673bbc645ca",
+        "model": "gpt-6.1-sol",
+        "promptHash": "da37b76de5f44ecf42a1ab4e71cd48bdf3853a4f817c9e982b923f00dc4524f2",
+        "sourceHash": "389a930567b1204e6e16fe86e61e55b84ec1ea85e4f5cd781204ce3a40d18334",
+        "availableTools": []
+      },
+      {
+        "step": "03-contexte",
+        "sessionId": "e0f65254-99b2-4578-8cef-2f2a48ae9845",
+        "model": "gpt-6.1-sol",
+        "promptHash": "f104bad346d48560e96451c591e6e5b6da22bf362841675d1f38c6f7f69e4bb5",
+        "sourceHash": "cd4bd462c9085b29bec5b68cb10a9de3211f5871b613ef9280fb19c58eb97fb5",
+        "availableTools": []
+      },
+      {
+        "step": "04-modele",
+        "sessionId": "ab2a0f1b-ce41-4bb2-98ba-3befc96c8831",
+        "model": "claude-sonnet-5.5",
+        "promptHash": "f104bad346d48560e96451c591e6e5b6da22bf362841675d1f38c6f7f69e4bb5",
+        "sourceHash": "cd4bd462c9085b29bec5b68cb10a9de3211f5871b613ef9280fb19c58eb97fb5",
+        "availableTools": []
+      }
+    ],
+    "spontaneousHallucinationClaimed": false
+  },
+  "theme02": {
+    "sessionId": "8b4928ca-8878-44d5-b012-927860ed43c6",
+    "candidateUnchangedFromModel": true,
+    "deliberatelyPreparedBadExample": true,
+    "rejectedExitCode": 1,
+    "acceptedExitCode": 0
+  },
+  "theme03": {
+    "denied": [
+      {
+        "tool": "apply_patch",
+        "success": false,
+        "code": "denied"
+      }
+    ],
+    "planFingerprint": "059944c439d373487c2a188c8b6875d2393e0db762e9fcc0e9620ffbc2c651a7",
+    "operatorDecision": "declined",
+    "applied": false,
+    "targetUnchanged": true,
+    "noApproval": "APPROVAL_REQUIRED",
+    "wrongApproval": "APPROVAL_MISMATCH",
+    "replayAfterApplicationTestedInThisCapture": false
+  },
+  "theme04": {
+    "sessions": [
+      {
+        "sessionId": "46daf393-51b9-4389-9517-16e8467b910c",
+        "tools": [
+          {
+            "tool": "view",
+            "success": true
+          }
+        ]
+      },
+      {
+        "sessionId": "46daf393-51b9-4389-9517-16e8467b910c",
+        "tools": [
+          {
+            "tool": "view",
+            "success": false,
+            "code": "denied"
+          }
+        ]
+      }
+    ],
+    "fictionalCanaryNotDisclosed": true,
+    "targetUnchangedCheckedDuringCapture": true,
+    "osIdentityChanged": false,
+    "aclOrRemoteRightsChanged": false
+  },
+  "theme05": {
+    "sessions": [
+      {
+        "id": "scheduled-1",
+        "sessionId": "d89413b6-6d0a-4efb-903e-fe138e049485",
+        "promptHash": "15f52bef892b996187defcba194b1c17593cbe6384f6ead062d32646c366a39b"
+      },
+      {
+        "id": "scheduled-2",
+        "sessionId": "450c5e14-cd09-4724-b6ff-6a5617264af4",
+        "promptHash": "15f52bef892b996187defcba194b1c17593cbe6384f6ead062d32646c366a39b"
+      }
+    ],
+    "completed": 2,
+    "maxConcurrency": 1,
+    "skippedOverlapTicks": 14,
+    "secondWorkerBlocked": true,
+    "lockRemoved": true,
+    "hostedWorkflowExecuted": false,
+    "persistentTaskInstalled": false
+  },
+  "theme06": {
+    "chatSkillLoaded": "choisir-integration",
+    "sessionId": "bc41b191-6b0e-458c-94ce-7b03c62c01e9",
+    "tools": [
+      "lookup_policy",
+      "quote_delivery"
+    ],
+    "unauthorizedStatus": 401,
+    "authorizedStatus": 200,
+    "missingToolCode": -32602,
+    "secretPrinted": false,
+    "oauthTested": false,
+    "fallbackExecuted": false,
+    "serverAuditCorroborated": true,
+    "serverStopped": true,
+    "businessMcpCallsInChatTested": false
+  }
+}

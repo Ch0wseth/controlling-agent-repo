@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "videos": [
+    {
+      "file": "demo-01-fiabilite-reponses.mp4",
+      "durationSeconds": 284.708333,
+      "fullDecode": "pass",
+      "sha256Matches": true,
+      "audioStreams": 0,
+      "reviewFrames": 3
+    },
+    {
+      "file": "demo-02-harnais-validation.mp4",
+      "durationSeconds": 195.583333,
+      "fullDecode": "pass",
+      "sha256Matches": true,
+      "audioStreams": 0,
+      "reviewFrames": 3
+    },
+    {
+      "file": "demo-03-controle-actions.mp4",
+      "durationSeconds": 256.958333,
+      "fullDecode": "pass",
+      "sha256Matches": true,
+      "audioStreams": 0,
+      "reviewFrames": 5
+    },
+    {
+      "file": "demo-04-securite-droits.mp4",
+      "durationSeconds": 124.75,
+      "fullDecode": "pass",
+      "sha256Matches": true,
+      "audioStreams": 0,
+      "reviewFrames": 2
+    },
+    {
+      "file": "demo-05-automatisation.mp4",
+      "durationSeconds": 145.666667,
+      "fullDecode": "pass",
+      "sha256Matches": true,
+      "audioStreams": 0,
+      "reviewFrames": 3
+    },
+    {
+      "file": "demo-06-mcp-integrations.mp4",
+      "durationSeconds": 197.291667,
+      "fullDecode": "pass",
+      "sha256Matches": true,
+      "audioStreams": 0,
+      "reviewFrames": 3
+    }
+  ],
+  "catalogueLinks": "pass",
+  "serverStopped": true,
+  "visualReview": "pass: all 19 critical frames reviewed across six contact sheets; two full-size frames additionally checked",
+  "regressionTests": { "passed": 32, "failed": 0, "syntaxCheck": "pass" },
+  "documentationLinks": { "readmes": 7, "localLinksChecked": 42, "status": "pass" },
+  "cataloguePlayback": { "browser": "Microsoft Edge headless", "videosPlayed": 6, "externalRequestsBlocked": true, "status": "pass" }
+}

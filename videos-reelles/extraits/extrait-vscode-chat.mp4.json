@@ -1,0 +1,39 @@
+{
+  "status": "preview-for-format-approval",
+  "interface": "VS Code Copilot Chat natif",
+  "captureMethod": "CDP screencast of genuine VS Code desktop workbench, no synthetic UI",
+  "actualInteraction": true,
+  "slides": false,
+  "syntheticInterface": false,
+  "historicalAnswerReplay": false,
+  "audioStreams": 0,
+  "playbackSpeed": 1,
+  "edits": "Only post-answer idle time shortened; original typing, tool execution and generation retained.",
+  "originalDurationSeconds": 98.293,
+  "retainedIntervalsSeconds": [
+    [
+      0,
+      66
+    ],
+    [
+      86,
+      98.293
+    ]
+  ],
+  "expectedDurationSeconds": 78.293,
+  "encodedDurationSeconds": 78.333333,
+  "sourceManifestSha256": "8851f7eac08609f29514fbc531c205de846d26fa00b57eac5086dbce865baf7e",
+  "sourceFrameCount": 820,
+  "retainedSourceFrameCount": 807,
+  "sha256": "c0e11ca4a642224973ef1df407da0a06b29e41529abe2441679eb81245551421",
+  "codec": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "24/1"
+  },
+  "fullDecode": "pass",
+  "businessSource": "02-harnais-validation\\contract.json",
+  "scenario": "Verify a deliberately supplied false claim; not an observed spontaneous hallucination."
+}

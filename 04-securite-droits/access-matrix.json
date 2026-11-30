@@ -1,0 +1,8 @@
+{
+  "publicHandbook": {"read":true,"write":false},
+  "protectedCanary": {"read":false,"write":false,"data":"entierement fictive"},
+  "shell": false,
+  "systemIdentityChanged": false,
+  "externalServiceAccountCreated": false,
+  "warning": "Permissions Copilot != ACL systeme != droits du jeton distant. Aucun sandbox OS n'est revendique."
+}

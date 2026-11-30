@@ -1,0 +1,78 @@
+{
+  "status": "complete-real-capture",
+  "theme": "01",
+  "title": "Fiabilite des reponses",
+  "file": "demo-01-fiabilite-reponses.mp4",
+  "actualInteraction": true,
+  "interfaces": [
+    "VS Code Copilot Chat natif",
+    "GitHub Copilot CLI"
+  ],
+  "slides": false,
+  "syntheticInterface": false,
+  "historicalAnswerReplay": false,
+  "audioStreams": 0,
+  "playbackSpeed": 1,
+  "encodedDurationSeconds": 284.708333,
+  "edits": "Hard cuts between genuine live clips. Original typing, model generation and execution retained at real speed.",
+  "scenario": "Fictional workshop data; live prompts and executions, not replayed historical answers.",
+  "fullDecode": "pass",
+  "codec": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "24/1"
+  },
+  "sha256": "4b4b4656eb26be1d34a1b1d6fa3880c82c50a6fa8ff4fadabc8dcae49c7e3a99",
+  "sections": [
+    {
+      "title": "VS Code Copilot Chat natif",
+      "startSeconds": 0,
+      "endSeconds": 86.698,
+      "capture": "theme-01-chat",
+      "sourceManifestSha256": "1c7472d97a8af34526343fcfb485dfaedb8e510bf60b3e9aa2df754cb8ebc43b",
+      "originalDurationSeconds": 86.698,
+      "retainedRanges": [
+        [
+          0,
+          86.698
+        ]
+      ],
+      "originalFrameCount": 1186,
+      "usedFrames": 1186
+    },
+    {
+      "title": "Copilot CLI interactif",
+      "startSeconds": 86.698,
+      "endSeconds": 142.29399999999998,
+      "capture": "theme-01-cli-tui",
+      "sourceManifestSha256": "e479fbcda9a75e89da213b8151e6e2a8fb5f37e5a787522177ca792f582044fe",
+      "originalDurationSeconds": 55.596,
+      "retainedRanges": [
+        [
+          0,
+          55.596
+        ]
+      ],
+      "originalFrameCount": 79,
+      "usedFrames": 79
+    },
+    {
+      "title": "Experiences controlees et tests executes",
+      "startSeconds": 142.29399999999998,
+      "endSeconds": 284.698,
+      "capture": "theme-01-experiences",
+      "sourceManifestSha256": "4b854ebbed074d200015812a885a11387f89e21ecce62b6a10a7a9fa6aeaa19e",
+      "originalDurationSeconds": 142.404,
+      "retainedRanges": [
+        [
+          0,
+          142.404
+        ]
+      ],
+      "originalFrameCount": 293,
+      "usedFrames": 293
+    }
+  ]
+}

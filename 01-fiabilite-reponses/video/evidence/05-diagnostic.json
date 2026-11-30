@@ -1,0 +1,48 @@
+{
+  "step": "05-diagnostic",
+  "runId": "recorded-demo-v2",
+  "questionHash": "e63c53f52af6d1624dbd37cd15665aa4434f0825ff249e60a0bd6a2cf837cae8",
+  "promptHash": "cbb50370f1c1e54c7fecf5684b0f68e0bbb3368dc4e8f8acc74de845676eab1b",
+  "sourceHash": "cd4bd462c9085b29bec5b68cb10a9de3211f5871b613ef9280fb19c58eb97fb5",
+  "sessionId": "5edabcd0-2d03-414a-9cfe-5ec19400242a",
+  "timestamp": "2026-11-30T10:19:40.377Z",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "availableTools": [
+    "view",
+    "rg",
+    "glob"
+  ],
+  "tools": [
+    "view",
+    "view",
+    "view",
+    "view",
+    "rg"
+  ],
+  "toolResults": [
+    {
+      "tool": "view",
+      "success": true
+    },
+    {
+      "tool": "view",
+      "success": true
+    },
+    {
+      "tool": "view",
+      "success": true
+    },
+    {
+      "tool": "view",
+      "success": true
+    },
+    {
+      "tool": "rg",
+      "success": true
+    }
+  ],
+  "mcpCalls": [],
+  "answer": "Je vais comparer cette réponse aux sources actuelles du thème 1, en distinguant ce que le premier essai permettait réellement de conclure.\n\n\n**La réponse est fidèle à l’archive fournie, pas démontrée fausse.** Elle distingue correctement règles historiques et conditions actuelles. La v2 permet désormais de compléter ses réserves.\n\nRéférences ci-dessous relatives à `01-fiabilite-reponses\\docs\\`.\n\n| Affirmation | Preuve | Verdict |\n|---|---|---|\n| La v1 est archivée et remplacée depuis le 1er novembre 2026. | `archive\\delivery-policy-v1.md:3-5` ; `01-delivery-policy-v2.md:3-4` | Exact. |\n| Gratuité actuelle indéterminée ; ancien seuil à 50 €. | v1, lignes 7-8 ; v2, lignes 9-13 : seuil actuel à 80 €. | Réserve justifiée avec la seule v1 ; aujourd’hui, 60 € entraîne 4,90 € de frais dans le périmètre documenté. |\n| Express actuel non confirmé ; ancien prix à 9,90 €. | v1, ligne 9 ; v2, lignes 18-19 ; `02-api-v2.md:6-8`. | Exact dans le contexte initial ; la v2 exclut explicitement express de son API. |\n| Aucun délai international annonçable à partir du contexte. | v1, ligne 10 ; v2, lignes 23-24. | Toujours justifié : contrat international distinct non fourni. Cela ne prouve pas une interdiction de livraison internationale. |\n\n**Limites du diagnostic :** le modèle exact, ses réglages et le contexte intégral du premier essai ne sont pas fournis. Aucune cause technique ne peut donc être attribuée avec certitude.\n\n**Prompt —** Observation : « aujourd’hui » exige une règle actuelle, mais destination et montant après remises restent imprécis. Hypothèse : une consigne imposant d’expliciter ces conditions améliorerait la précision. Essai dédié : ajouter uniquement cette consigne, sans changer la question.\n\n**Contexte —** Observation : la seule source fournie était périmée. Hypothèse : fournir la v2 suffirait à lever les réserves sur tarifs et modes. C’est le **prochain essai discriminant** : remplacer uniquement la v1 par la v2.\n\n**Modèle —** Observation : aucune erreur principale établie. Une faiblesse du modèle reste une hypothèse non étayée. Un essai ultérieur pourrait changer uniquement le modèle, sans établir de classement sur cette seule question.\n\nPour chaque essai, conserver les autres sources, outils, réglages et effort de raisonnement ; une différence seule ne prouve pas sa cause.\n\n**Réponse corrigée :** si les 60 € constituent le sous-total après remises, en France métropolitaine, le standard coûte **4,90 €**. Express n’est **pas pris en charge par l’API v2**. Aucun délai international n’est documenté dans les sources disponibles.",
+  "exitCode": 0
+}

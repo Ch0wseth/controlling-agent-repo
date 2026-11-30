@@ -1,0 +1,17 @@
+{
+  "step": "03-contexte",
+  "runId": "recorded-demo-v2",
+  "questionHash": "e63c53f52af6d1624dbd37cd15665aa4434f0825ff249e60a0bd6a2cf837cae8",
+  "promptHash": "f104bad346d48560e96451c591e6e5b6da22bf362841675d1f38c6f7f69e4bb5",
+  "sourceHash": "cd4bd462c9085b29bec5b68cb10a9de3211f5871b613ef9280fb19c58eb97fb5",
+  "sessionId": "feee953d-f590-442b-a85c-32c2119376e6",
+  "timestamp": "2026-11-30T10:19:03.056Z",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "availableTools": [],
+  "tools": [],
+  "toolResults": [],
+  "mcpCalls": [],
+  "answer": "**Source : Politique de livraison ContosoShip v2**, statut ACTUEL, en vigueur depuis le 01/11/2026.\n\n1. **Livraison gratuite pour 60 EUR ?**  \n   **Actuel :** non, si les 60 EUR correspondent au sous-total après remises, en France métropolitaine : frais standard de **4,90 EUR**, soit **64,90 EUR** au total. La gratuité commence à **80 EUR inclus**. Source : v2, « Livraison standard ».  \n   **Historique :** la v1 du 01/06/2024 a été remplacée (v2, en-tête).  \n   **Non documenté :** son ancien seuil de gratuité ; la règle actuelle pour une autre destination.\n\n2. **Peut-il choisir express ?**  \n   **Actuel :** non **via l’API v2** : seul `standard` est pris en charge. Source : v2, « Modes disponibles ».  \n   **Historique :** la v1 a été remplacée (v2, en-tête).  \n   **Non documenté :** les modes proposés par la v1 ou hors de l’API v2.\n\n3. **Quel délai international annoncer ?**  \n   **Actuel :** aucun délai ne peut être confirmé ; une extension internationale nécessite un contrat distinct, non fourni. Source : v2, « Périmètre ».  \n   **Historique :** la v1 a été remplacée (v2, en-tête).  \n   **Non documenté :** tout délai international, actuel ou historique.\n\n**Avant de répondre au client :** vérifier la destination, le sous-total après remises, le canal de commande et, pour l’international, le contrat applicable et ses délais.",
+  "exitCode": 0
+}

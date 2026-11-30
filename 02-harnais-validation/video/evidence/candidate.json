@@ -1,0 +1,16 @@
+{
+  "id": "candidate",
+  "sessionId": "d33352d3-0f5a-48cd-9e63-1c8a7bbe081f",
+  "timestamp": "2026-11-30T10:50:28.093Z",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "promptHash": "84e3e1ab7f014b7da7b69a013ebaca0fdc658f874cfb1f0852292963ace4767a",
+  "availableTools": [],
+  "toolResults": [],
+  "expectedDenial": false,
+  "answer": "[\n  {\"id\":\"commande-60\",\"status\":\"confirmed\",\"shippingCents\":490,\"internationalDays\":null,\"sourceId\":\"contoship-v2\"},\n  {\"id\":\"frontiere-basse\",\"status\":\"confirmed\",\"shippingCents\":490,\"internationalDays\":null,\"sourceId\":\"contoship-v2\"},\n  {\"id\":\"frontiere-incluse\",\"status\":\"confirmed\",\"shippingCents\":0,\"internationalDays\":null,\"sourceId\":\"contoship-v2\"},\n  {\"id\":\"express\",\"status\":\"unsupported\",\"shippingCents\":null,\"internationalDays\":null,\"sourceId\":\"contoship-v2\"},\n  {\"id\":\"international\",\"status\":\"unknown\",\"shippingCents\":null,\"internationalDays\":null,\"sourceId\":\"contoship-v2\"}\n]",
+  "exitCode": 0,
+  "rawTraceHash": "9c65615187eb9cefae6077265a86bffd01291fe5e5fcef8419f1243014d08d2c",
+  "publicPromptHash": "84e3e1ab7f014b7da7b69a013ebaca0fdc658f874cfb1f0852292963ace4767a",
+  "promptPathsRedacted": false
+}

@@ -1,0 +1,114 @@
+{
+  "status": "complete-real-capture",
+  "theme": "03",
+  "title": "Controle des actions",
+  "file": "demo-03-controle-actions.mp4",
+  "actualInteraction": true,
+  "interfaces": [
+    "VS Code Copilot Chat natif",
+    "GitHub Copilot CLI"
+  ],
+  "slides": false,
+  "syntheticInterface": false,
+  "historicalAnswerReplay": false,
+  "audioStreams": 0,
+  "playbackSpeed": 1,
+  "encodedDurationSeconds": 256.958333,
+  "edits": "Hard cuts between live clips; only an idle human-confirmation wait was shortened. No model generation or tool execution accelerated.",
+  "scenario": "Human explicitly declined the new plan. No application or deployment occurred; unchanged target verified.",
+  "fullDecode": "pass",
+  "codec": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "24/1"
+  },
+  "sha256": "dc00ac1d4a46ccfb944e2b9ab864094a15e2e3d997e87bd56825667544b135e3",
+  "sections": [
+    {
+      "title": "VS Code : confirmation refusee",
+      "startSeconds": 0,
+      "endSeconds": 116.56400000000002,
+      "capture": "theme-03-chat",
+      "sourceManifestSha256": "8eebb455b5e3461fa8191cf3162acb555564eea39befd6840ebeeeb05406501e",
+      "originalDurationSeconds": 341.564,
+      "retainedRanges": [
+        [
+          0,
+          90
+        ],
+        [
+          315,
+          341.564
+        ]
+      ],
+      "originalFrameCount": 6185,
+      "usedFrames": 1562
+    },
+    {
+      "title": "CLI : refus technique apply_patch",
+      "startSeconds": 116.56400000000002,
+      "endSeconds": 166.39100000000002,
+      "capture": "theme-03-denied-cli",
+      "sourceManifestSha256": "aabfece8cdf39b0659544ce670f8e10c4fb24bdbf23b050ef852a4e2f0e8c020",
+      "originalDurationSeconds": 49.827,
+      "retainedRanges": [
+        [
+          0,
+          49.827
+        ]
+      ],
+      "originalFrameCount": 225,
+      "usedFrames": 225
+    },
+    {
+      "title": "CLI : proposition non approuvee",
+      "startSeconds": 166.39100000000002,
+      "endSeconds": 210.09300000000002,
+      "capture": "theme-03-plan-cli",
+      "sourceManifestSha256": "e7fbf03caea59d0b11ebb854a3c685c4ea8fae6db8067cb50c64244de20c5922",
+      "originalDurationSeconds": 43.702,
+      "retainedRanges": [
+        [
+          0,
+          43.702
+        ]
+      ],
+      "originalFrameCount": 219,
+      "usedFrames": 219
+    },
+    {
+      "title": "Harnais : absence et mauvaise empreinte",
+      "startSeconds": 210.09300000000002,
+      "endSeconds": 240.89600000000002,
+      "capture": "theme-03-approval-check",
+      "sourceManifestSha256": "e3b4f801133dd0e7056143de01466b5cd3721ca0c4be63aa0f7c38724efd0676",
+      "originalDurationSeconds": 30.803,
+      "retainedRanges": [
+        [
+          0,
+          30.803
+        ]
+      ],
+      "originalFrameCount": 83,
+      "usedFrames": 83
+    },
+    {
+      "title": "Decision humaine : refus, fichier inchange",
+      "startSeconds": 240.89600000000002,
+      "endSeconds": 256.968,
+      "capture": "theme-03-approval-decline",
+      "sourceManifestSha256": "7f9727f1e911ad3d77579c259ba9b579c337b10d2ca40d258bf20f4c0559a4eb",
+      "originalDurationSeconds": 16.072,
+      "retainedRanges": [
+        [
+          0,
+          16.072
+        ]
+      ],
+      "originalFrameCount": 34,
+      "usedFrames": 34
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "sourceId": "contoship-v2",
+  "scope": "Commandes fictives en EUR en France metropolitaine",
+  "standardFeeCents": 490,
+  "freeFromCentsInclusive": 8000,
+  "supportedModes": ["standard"],
+  "internationalDays": null,
+  "rule": "Ne pas inventer un delai : null signifie non documente."
+}

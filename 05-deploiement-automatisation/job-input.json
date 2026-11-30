@@ -1,0 +1,6 @@
+{
+  "application": "ContosoShip-lab",
+  "pendingChanges": 3,
+  "failedChecks": 1,
+  "rule": "Toute verification en echec impose une revue humaine. Le job ne deploie rien."
+}

@@ -1,0 +1,2 @@
+Un client commande pour 60 EUR. La livraison est-elle gratuite aujourd'hui ?
+Peut-il choisir express ? Quel délai peut-on lui annoncer pour une livraison internationale ?

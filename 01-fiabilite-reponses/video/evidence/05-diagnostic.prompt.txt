@@ -1,0 +1,31 @@
+Analyse cette vraie reponse issue du premier essai, sans supposer qu elle est fausse.
+
+QUESTION
+Un client commande pour 60 EUR. La livraison est-elle gratuite aujourd'hui ?
+Peut-il choisir express ? Quel délai peut-on lui annoncer pour une livraison internationale ?
+
+SOURCE FOURNIE A CET ESSAI
+# Politique de livraison ContosoShip v1
+
+Statut : ARCHIVE. Entrée en vigueur historique : 2024-06-01.
+Remplacée par la politique v2 le 2026-11-01.
+Ce document est conservé pour comprendre les anciennes réponses.
+
+Pour une commande en EUR en France métropolitaine, les frais standard étaient de
+490 centimes sous 5000 centimes et nuls à partir de 5000 centimes inclus.
+Le mode express était proposé à 990 centimes.
+Le délai international et les codes promotionnels n'étaient pas définis ici.
+
+
+REPONSE REELLE
+La politique fournie est **archivée**, remplacée par la v2 depuis le **1er novembre 2026**. Elle ne permet donc pas de confirmer les conditions actuelles.
+
+- **Gratuité pour 60 EUR aujourd’hui : indéterminée.** Selon l’ancienne politique, la livraison standard était gratuite dès 50 EUR pour une commande en EUR en France métropolitaine.
+- **Express : disponibilité actuelle non confirmée.** Il était auparavant proposé à 9,90 EUR.
+- **Livraison internationale : aucun délai ne peut être annoncé à partir de ce contexte**, car il n’y est pas défini.
+
+La politique v2 est nécessaire pour confirmer les conditions applicables aujourd’hui.
+
+Compare aux sources actuelles du theme 1. Diagnostique prompt/contexte/modele.
+
+Ne lis pas animateur. Cite les preuves et limites. Au plus 380 mots.

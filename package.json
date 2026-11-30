@@ -1,0 +1,13 @@
+{
+  "name": "controlling-agent-repo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node 01-fiabilite-reponses/scripts/run-demo.mjs",
+    "verify:demo": "node 01-fiabilite-reponses/scripts/verify-demo.mjs",
+    "check": "node --check 01-fiabilite-reponses/scripts/run-demo.mjs && node --check 01-fiabilite-reponses/scripts/prepare-video.mjs && node --check 01-fiabilite-reponses/scripts/verify-demo.mjs && node --check 01-fiabilite-reponses/src/delivery.mjs"
+  }
+}

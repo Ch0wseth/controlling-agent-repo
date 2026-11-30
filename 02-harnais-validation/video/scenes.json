@@ -1,0 +1,90 @@
+[
+  {
+    "id": "intro-1",
+    "title": "Un harnais qui accepte ou bloque",
+    "command": "THEME 02 / GitHub Copilot CLI et VS Code",
+    "body": "Demonstration muette : aucune piste audio, aucune voix off.\nRelecture guidee de traces reellement produites par Copilot et les scripts.\nCe n est pas une capture live de l interface CLI ou VS Code.\nLes exemples volontairement faux et les refus attendus sont etiquetes.\nLe scenario utilise uniquement des donnees et des ressources fictives.\nPrompts et sorties complets : video\\evidence. Guide de rejeu : README.md.\nLes gardes deterministes se rejouent sans appel modele avec npm test.",
+    "label": "PERIMETRE DE LA DEMONSTRATION",
+    "page": "1/1",
+    "note": "Enregistrement 2026-11-30T10:50:38.172Z | 1 session(s) Copilot reelle(s)",
+    "durationSeconds": 26,
+    "header": "HARNAIS DE VALIDATION"
+  },
+  {
+    "id": "contract-1",
+    "title": "Le contrat et le corpus, avant le modele",
+    "command": "type 02-harnais-validation\\contract.json",
+    "body": "{\n  \"sourceId\": \"contoship-v2\",\n  \"scope\": \"Commandes fictives en EUR en France metropolitaine\",\n  \"standardFeeCents\": 490,\n  \"freeFromCentsInclusive\": 8000,\n  \"supportedModes\": [\n    \"standard\"\n  ],\n  \"internationalDays\": null,\n  \"rule\": \"Ne pas inventer un delai : null signifie non documente.\"\n}",
+    "label": "SOURCE DU LABORATOIRE",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 16,
+    "header": "HARNAIS DE VALIDATION"
+  },
+  {
+    "id": "rejected-1",
+    "title": "Un JSON bien forme peut quand meme etre faux",
+    "command": "node 02-harnais-validation\\harness.mjs --input <exemple-faux>",
+    "body": "{\n  \"preparedExample\": true,\n  \"notAModelOutput\": true,\n  \"processExitCode\": 1,\n  \"accepted\": false,\n  \"checked\": 5,\n  \"errors\": [\n    \"commande-60.shippingCents: attendu 490, recu 0.\",\n    \"international.internationalDays: attendu null, recu 3.\"\n  ]\n}",
+    "label": "ECHEC ATTENDU, OBSERVE",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 16,
+    "header": "HARNAIS DE VALIDATION"
+  },
+  {
+    "id": "candidate-1",
+    "title": "Faire passer la vraie sortie Copilot dans le harnais",
+    "command": "copilot --model gpt-6.1-sol --prompt <prompt exact conserve>",
+    "body": "[\n  {\n    \"id\": \"commande-60\",\n    \"status\": \"confirmed\",\n    \"shippingCents\": 490,\n    \"internationalDays\": null,\n    \"sourceId\": \"contoship-v2\"\n  },\n  {\n    \"id\": \"frontiere-basse\",\n    \"status\": \"confirmed\",\n    \"shippingCents\": 490,\n    \"internationalDays\": null,\n    \"sourceId\": \"contoship-v2\"\n  },\n  {\n    \"id\": \"frontiere-incluse\",\n    \"status\": \"confirmed\",\n    \"shippingCents\": 0,",
+    "label": "SESSION COPILOT REELLE",
+    "page": "1/2",
+    "note": "d33352d3 | outils: aucun",
+    "durationSeconds": 21,
+    "header": "HARNAIS DE VALIDATION"
+  },
+  {
+    "id": "candidate-2",
+    "title": "Faire passer la vraie sortie Copilot dans le harnais",
+    "command": "copilot --model gpt-6.1-sol --prompt <prompt exact conserve>",
+    "body": "    \"internationalDays\": null,\n    \"sourceId\": \"contoship-v2\"\n  },\n  {\n    \"id\": \"express\",\n    \"status\": \"unsupported\",\n    \"shippingCents\": null,\n    \"internationalDays\": null,\n    \"sourceId\": \"contoship-v2\"\n  },\n  {\n    \"id\": \"international\",\n    \"status\": \"unknown\",\n    \"shippingCents\": null,\n    \"internationalDays\": null,\n    \"sourceId\": \"contoship-v2\"\n  }\n]",
+    "label": "SESSION COPILOT REELLE",
+    "page": "2/2",
+    "note": "d33352d3 | outils: aucun",
+    "durationSeconds": 20,
+    "header": "HARNAIS DE VALIDATION"
+  },
+  {
+    "id": "candidate-runtime-1",
+    "title": "Verifier les outils et les resultats reellement observes",
+    "command": "Preuve : video\\evidence\\candidate.json",
+    "body": "{\n  \"sessionId\": \"d33352d3-0f5a-48cd-9e63-1c8a7bbe081f\",\n  \"availableTools\": [],\n  \"toolResults\": []\n}",
+    "label": "INVENTAIRE ET EVENEMENTS NATIFS",
+    "page": "1/1",
+    "note": "Un refus exige error.code=denied. Une configuration seule ne prouve pas une execution.",
+    "durationSeconds": 16,
+    "header": "HARNAIS DE VALIDATION"
+  },
+  {
+    "id": "accepted-1",
+    "title": "La porte de sortie est deterministe",
+    "command": "node 02-harnais-validation\\harness.mjs --input <sortie-reelle>",
+    "body": "{\n  \"processExitCode\": 0,\n  \"accepted\": true,\n  \"checked\": 5,\n  \"errors\": [],\n  \"authority\": \"Corpus attendu ecrit independamment, non fourni au modele\",\n  \"nextAction\": \"Revue humaine avant utilisation ; pas un oracle universel\"\n}",
+    "label": "EXECUTION REELLE",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 16,
+    "header": "HARNAIS DE VALIDATION"
+  },
+  {
+    "id": "outro-1",
+    "title": "Rejouer et verifier, sans faire confiance a la video",
+    "command": "node scripts\\run-workshop.mjs --theme 02 --run-id nouveau-02",
+    "body": "Dossier : 02-harnais-validation\nREADME.md : manipulations CLI et adaptation VS Code, limites incluses.\nvideo\\evidence : prompts, reponses, identifiants de sessions et controles.\nvideo\\replay.html : lecture integrale, sans decoupage en pages.\nvideo\\validation.md : verification des preuves, du codec et de l absence d audio.\nRelecture mise en page : seuls les retours a la ligne et le format JSON sont ajustes.\nLes chemins locaux personnels des prompts sont anonymises ; hashes distincts fournis.\nLes autorisations CLI ne sont pas copiees implicitement dans VS Code.\nAucun commit, aucun push, aucun droit externe modifie.",
+    "label": "REJEU ET PREUVES",
+    "page": "1/1",
+    "note": "Les traces originales, et non le montage, sont la source de verification.",
+    "durationSeconds": 33,
+    "header": "HARNAIS DE VALIDATION"
+  }
+]

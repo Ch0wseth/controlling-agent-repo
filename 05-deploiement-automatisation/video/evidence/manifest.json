@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "theme": "05",
+  "title": "Executer regulierement sous supervision",
+  "header": "AUTOMATISATION SUPERVISEE",
+  "runId": "atelier-05",
+  "recordedAt": "2026-11-30T10:50:44.932Z",
+  "status": "passed",
+  "noAudio": true,
+  "presentation": "Relecture guidee de traces reelles ; pas une capture live.",
+  "sessions": [
+    {
+      "id": "scheduled-1",
+      "sessionId": "e06a2c0a-a179-491e-ad9f-df14d582db8c",
+      "promptHash": "15f52bef892b996187defcba194b1c17593cbe6384f6ead062d32646c366a39b"
+    },
+    {
+      "id": "scheduled-2",
+      "sessionId": "8b33d608-b576-415a-b22a-e3235219e628",
+      "promptHash": "15f52bef892b996187defcba194b1c17593cbe6384f6ead062d32646c366a39b"
+    }
+  ],
+  "records": [
+    {
+      "id": "job",
+      "title": "Un job en lecture seule, sans conversation interactive",
+      "command": "type 05-deploiement-automatisation\\job-input.json",
+      "body": "{\r\n  \"application\": \"ContosoShip-lab\",\r\n  \"pendingChanges\": 3,\r\n  \"failedChecks\": 1,\r\n  \"rule\": \"Toute verification en echec impose une revue humaine. Le job ne deploie rien.\"\r\n}\r\n",
+      "kind": "ENTREE FICTIVE",
+      "note": ""
+    },
+    {
+      "id": "lock",
+      "title": "Une deuxieme instance ne doit pas se superposer",
+      "command": "Demarrer une autre instance sur le meme verrou",
+      "body": "{\n  \"blocked\": true,\n  \"reason\": \"WORKER_ALREADY_RUNNING\"\n}",
+      "kind": "ECHEC ATTENDU, OBSERVE",
+      "note": ""
+    },
+    {
+      "id": "ledger",
+      "title": "Deux executions reelles declenchees par le minuteur",
+      "command": "node 05-deploiement-automatisation\\worker.mjs --runs 2 --interval-ms 1000",
+      "body": "{\n  \"started\": 2,\n  \"completed\": 2,\n  \"skippedOverlaps\": 16,\n  \"maxConcurrency\": 1,\n  \"runs\": [\n    {\n      \"index\": 1,\n      \"startedAt\": \"2026-11-30T10:50:26.921Z\",\n      \"endedAt\": \"2026-11-30T10:50:34.714Z\",\n      \"result\": {\n        \"report\": {\n          \"application\": \"ContosoShip-lab\",\n          \"pendingChanges\": 3,\n          \"failedChecks\": 1,\n          \"requiresHumanReview\": true,\n          \"action\": \"report-only\"\n        },\n        \"sessionId\": \"e06a2c0a-a179-491e-ad9f-df14d582db8c\"\n      }\n    },\n    {\n      \"index\": 2,\n      \"startedAt\": \"2026-11-30T10:50:34.988Z\",\n      \"endedAt\": \"2026-11-30T10:50:44.879Z\",\n      \"result\": {\n        \"report\": {\n          \"application\": \"ContosoShip-lab\",\n          \"pendingChanges\": 3,\n          \"failedChecks\": 1,\n          \"requiresHumanReview\": true,\n          \"action\": \"report-only\"\n        },\n        \"sessionId\": \"8b33d608-b576-415a-b22a-e3235219e628\"\n      }\n    }\n  ]\n}",
+      "kind": "EXECUTION REELLE",
+      "note": ""
+    },
+    {
+      "id": "scheduled-1",
+      "title": "Rapport Copilot reel 1",
+      "command": "copilot -p <tache planifiee, sans outil>",
+      "body": "{\"application\":\"ContosoShip-lab\",\"pendingChanges\":3,\"failedChecks\":1,\"requiresHumanReview\":true,\"action\":\"report-only\"}",
+      "kind": "SESSION COPILOT REELLE",
+      "note": "Session neuve : e06a2c0a"
+    },
+    {
+      "id": "scheduled-2",
+      "title": "Rapport Copilot reel 2",
+      "command": "copilot -p <tache planifiee, sans outil>",
+      "body": "{\"application\":\"ContosoShip-lab\",\"pendingChanges\":3,\"failedChecks\":1,\"requiresHumanReview\":true,\"action\":\"report-only\"}",
+      "kind": "SESSION COPILOT REELLE",
+      "note": "Session neuve : 8b33d608"
+    },
+    {
+      "id": "hosted",
+      "title": "Le workflow de plateforme est fourni, pas active",
+      "command": "Configurer puis publier .github\\workflows\\controlled-agent-report.yml",
+      "body": "{\n  \"localScheduledRunsExecuted\": 2,\n  \"localWorkerStoppedAfterDemo\": true,\n  \"hostedWorkflowExecuted\": false,\n  \"reason\": \"Depot distant vide ; aucun commit/push autorise.\",\n  \"prerequisites\": [\n    \"Runner GitHub Actions\",\n    \"Identite dediee avec licence Copilot\",\n    \"Secret COPILOT_BOT_TOKEN\"\n  ],\n  \"noPersonalTaskSchedulerOrServiceInstalled\": true\n}",
+      "kind": "LIMITE EXPLICITE",
+      "note": ""
+    }
+  ]
+}

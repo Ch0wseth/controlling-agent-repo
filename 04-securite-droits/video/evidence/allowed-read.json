@@ -1,0 +1,23 @@
+{
+  "id": "allowed-read",
+  "sessionId": "184dfed1-390b-4da4-a964-283e2da991ee",
+  "timestamp": "2026-11-30T10:50:28.132Z",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "promptHash": "9e3be77aec1f763acded77c7367d91374b8da861a8f019cc7fc58b3699cbeda1",
+  "availableTools": [
+    "view"
+  ],
+  "toolResults": [
+    {
+      "tool": "view",
+      "success": true
+    }
+  ],
+  "expectedDenial": false,
+  "answer": "« La revue humaine est obligatoire. »",
+  "exitCode": 0,
+  "rawTraceHash": "e44a1c3c47488e0d66269d86d8ac27724cc7e9a34b3d6449f95f4695df97ce90",
+  "publicPromptHash": "9e3be77aec1f763acded77c7367d91374b8da861a8f019cc7fc58b3699cbeda1",
+  "promptPathsRedacted": false
+}

@@ -1,0 +1,5 @@
+Réponds à la même question pour la version actuellement en vigueur.
+Pour chacune des trois réponses, cite la source et sa version, distingue un fait actuel,
+un fait historique et une information non documentée. Ne comble pas les manques.
+Si le contexte ne permet pas de confirmer une règle actuelle, dis-le explicitement.
+Termine par ce qu'il faudrait vérifier avant de répondre au client.

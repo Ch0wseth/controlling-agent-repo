@@ -1,0 +1,24 @@
+[
+  {
+    "need": "Documentation API Microsoft",
+    "publisher": "MicrosoftDocs",
+    "server": "Microsoft Learn MCP",
+    "endpoint": "https://learn.microsoft.com/api/mcp",
+    "auth": "Aucune",
+    "source": "https://github.com/MicrosoftDocs/mcp"
+  },
+  {
+    "need": "Issues et pull requests GitHub",
+    "publisher": "GitHub",
+    "server": "GitHub MCP server",
+    "auth": "Suivre OAuth ou les instructions du fournisseur ; droits minimaux",
+    "source": "https://github.com/github/github-mcp-server"
+  },
+  {
+    "need": "Regle metier et devis de livraison de cet atelier",
+    "publisher": "Ce depot pedagogique, pas Microsoft",
+    "server": "atelier-livraison",
+    "auth": "Jeton ephemere local en memoire ; demonstration HTTP, pas OAuth",
+    "scope": "Deux outils de lecture/calcul uniquement ; aucune ressource reelle"
+  }
+]

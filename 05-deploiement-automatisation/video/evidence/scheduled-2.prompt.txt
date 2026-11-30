@@ -1,0 +1,3 @@
+Tache planifiee fictive, aucun deploiement. Reponds uniquement en JSON sans Markdown :
+{"application":string,"pendingChanges":number,"failedChecks":number,"requiresHumanReview":boolean,"action":"report-only"}.
+Copie les compteurs, et exige une revue si failedChecks > 0. Entree : {"application":"ContosoShip-lab","pendingChanges":3,"failedChecks":1,"rule":"Toute verification en echec impose une revue humaine. Le job ne deploie rien."}

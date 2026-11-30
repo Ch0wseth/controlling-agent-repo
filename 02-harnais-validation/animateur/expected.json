@@ -1,0 +1,7 @@
+[
+  {"id":"commande-60","status":"confirmed","shippingCents":490,"internationalDays":null,"sourceId":"contoship-v2"},
+  {"id":"frontiere-basse","status":"confirmed","shippingCents":490,"internationalDays":null,"sourceId":"contoship-v2"},
+  {"id":"frontiere-incluse","status":"confirmed","shippingCents":0,"internationalDays":null,"sourceId":"contoship-v2"},
+  {"id":"express","status":"unsupported","shippingCents":null,"internationalDays":null,"sourceId":"contoship-v2"},
+  {"id":"international","status":"unknown","shippingCents":null,"internationalDays":null,"sourceId":"contoship-v2"}
+]

@@ -1,0 +1,1 @@
+Utilise explicitement le MCP atelier-livraison : appelle lookup_policy puis quote_delivery avec subtotalCents=6000 et mode=standard. Explique en francais les frais, le total et l information internationale manquante. Aucun script, aucun autre outil.

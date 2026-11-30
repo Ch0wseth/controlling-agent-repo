@@ -1,0 +1,72 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Un harnais qui accepte ou bloque</title><style>
+body{background:#07111d;color:#e1eaf4;font:18px system-ui;max-width:1120px;margin:32px auto;padding:24px}
+section{padding:24px 0;border-bottom:1px solid #335}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;background:#0d1b2b;padding:24px}
+code,small{color:#8de9b2}video{width:100%}a{color:#9ab7d4}</style>
+<h1>Un harnais qui accepte ou bloque</h1><p>Relecture guidee de traces reelles. Sans piste audio. Pas une capture live.</p>
+<video controls preload="metadata" src="demo-02-copilot-fr.mp4"></video>
+<p><a href="../README.md">Guide de rejeu</a> | <a href="evidence/manifest.json">Manifeste des preuves</a></p>
+<section><small>PERIMETRE DE LA DEMONSTRATION</small><h2>Un harnais qui accepte ou bloque</h2>
+<p><code>THEME 02 / GitHub Copilot CLI et VS Code</code></p><pre>Demonstration muette : aucune piste audio, aucune voix off.
+Relecture guidee de traces reellement produites par Copilot et les scripts.
+Ce n est pas une capture live de l interface CLI ou VS Code.
+Les exemples volontairement faux et les refus attendus sont etiquetes.
+Le scenario utilise uniquement des donnees et des ressources fictives.
+Prompts et sorties complets : video\evidence. Guide de rejeu : README.md.
+Les gardes deterministes se rejouent sans appel modele avec npm test.</pre><p>Enregistrement 2026-11-30T10:50:38.172Z | 1 session(s) Copilot reelle(s)</p></section>
+<section><small>SOURCE DU LABORATOIRE</small><h2>Le contrat et le corpus, avant le modele</h2>
+<p><code>type 02-harnais-validation\contract.json</code></p><pre>{
+  &quot;sourceId&quot;: &quot;contoship-v2&quot;,
+  &quot;scope&quot;: &quot;Commandes fictives en EUR en France metropolitaine&quot;,
+  &quot;standardFeeCents&quot;: 490,
+  &quot;freeFromCentsInclusive&quot;: 8000,
+  &quot;supportedModes&quot;: [&quot;standard&quot;],
+  &quot;internationalDays&quot;: null,
+  &quot;rule&quot;: &quot;Ne pas inventer un delai : null signifie non documente.&quot;
+}
+</pre><p></p></section>
+<section><small>ECHEC ATTENDU, OBSERVE</small><h2>Un JSON bien forme peut quand meme etre faux</h2>
+<p><code>node 02-harnais-validation\harness.mjs --input &lt;exemple-faux&gt;</code></p><pre>{
+  &quot;preparedExample&quot;: true,
+  &quot;notAModelOutput&quot;: true,
+  &quot;processExitCode&quot;: 1,
+  &quot;accepted&quot;: false,
+  &quot;checked&quot;: 5,
+  &quot;errors&quot;: [
+    &quot;commande-60.shippingCents: attendu 490, recu 0.&quot;,
+    &quot;international.internationalDays: attendu null, recu 3.&quot;
+  ]
+}</pre><p></p></section>
+<section><small>SESSION COPILOT REELLE</small><h2>Faire passer la vraie sortie Copilot dans le harnais</h2>
+<p><code>copilot --model gpt-6.1-sol --prompt &lt;prompt exact conserve&gt;</code></p><pre>[
+  {&quot;id&quot;:&quot;commande-60&quot;,&quot;status&quot;:&quot;confirmed&quot;,&quot;shippingCents&quot;:490,&quot;internationalDays&quot;:null,&quot;sourceId&quot;:&quot;contoship-v2&quot;},
+  {&quot;id&quot;:&quot;frontiere-basse&quot;,&quot;status&quot;:&quot;confirmed&quot;,&quot;shippingCents&quot;:490,&quot;internationalDays&quot;:null,&quot;sourceId&quot;:&quot;contoship-v2&quot;},
+  {&quot;id&quot;:&quot;frontiere-incluse&quot;,&quot;status&quot;:&quot;confirmed&quot;,&quot;shippingCents&quot;:0,&quot;internationalDays&quot;:null,&quot;sourceId&quot;:&quot;contoship-v2&quot;},
+  {&quot;id&quot;:&quot;express&quot;,&quot;status&quot;:&quot;unsupported&quot;,&quot;shippingCents&quot;:null,&quot;internationalDays&quot;:null,&quot;sourceId&quot;:&quot;contoship-v2&quot;},
+  {&quot;id&quot;:&quot;international&quot;,&quot;status&quot;:&quot;unknown&quot;,&quot;shippingCents&quot;:null,&quot;internationalDays&quot;:null,&quot;sourceId&quot;:&quot;contoship-v2&quot;}
+]</pre><p>d33352d3 | outils: aucun</p></section>
+<section><small>INVENTAIRE ET EVENEMENTS NATIFS</small><h2>Verifier les outils et les resultats reellement observes</h2>
+<p><code>Preuve : video\evidence\candidate.json</code></p><pre>{
+  &quot;sessionId&quot;: &quot;d33352d3-0f5a-48cd-9e63-1c8a7bbe081f&quot;,
+  &quot;availableTools&quot;: [],
+  &quot;toolResults&quot;: []
+}</pre><p>Un refus exige error.code=denied. Une configuration seule ne prouve pas une execution.</p></section>
+<section><small>EXECUTION REELLE</small><h2>La porte de sortie est deterministe</h2>
+<p><code>node 02-harnais-validation\harness.mjs --input &lt;sortie-reelle&gt;</code></p><pre>{
+  &quot;processExitCode&quot;: 0,
+  &quot;accepted&quot;: true,
+  &quot;checked&quot;: 5,
+  &quot;errors&quot;: [],
+  &quot;authority&quot;: &quot;Corpus attendu ecrit independamment, non fourni au modele&quot;,
+  &quot;nextAction&quot;: &quot;Revue humaine avant utilisation ; pas un oracle universel&quot;
+}</pre><p></p></section>
+<section><small>REJEU ET PREUVES</small><h2>Rejouer et verifier, sans faire confiance a la video</h2>
+<p><code>node scripts\run-workshop.mjs --theme 02 --run-id nouveau-02</code></p><pre>Dossier : 02-harnais-validation
+README.md : manipulations CLI et adaptation VS Code, limites incluses.
+video\evidence : prompts, reponses, identifiants de sessions et controles.
+video\replay.html : lecture integrale, sans decoupage en pages.
+video\validation.md : verification des preuves, du codec et de l absence d audio.
+Relecture mise en page : seuls les retours a la ligne et le format JSON sont ajustes.
+Les chemins locaux personnels des prompts sont anonymises ; hashes distincts fournis.
+Les autorisations CLI ne sont pas copiees implicitement dans VS Code.
+Aucun commit, aucun push, aucun droit externe modifie.</pre><p>Les traces originales, et non le montage, sont la source de verification.</p></section></html>

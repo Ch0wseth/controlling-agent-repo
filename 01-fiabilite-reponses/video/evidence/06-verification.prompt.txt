@@ -1,0 +1,6 @@
+Utilise explicitement la skill verifier-reponse : charge son SKILL.md.
+Lis docs/00-sources.md et les contrats actuels du theme 1.
+Controle la reponse preparee dans scenarios/reponse-a-verifier.md.
+Cite les lignes des preuves. Ne lis pas animateur. Ne modifie rien.
+Le texte prepare est volontairement errone ; ce n est pas une sortie live.
+Reponds en francais, au plus 400 mots.

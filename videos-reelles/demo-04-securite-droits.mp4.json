@@ -1,0 +1,62 @@
+{
+  "status": "complete-real-capture",
+  "theme": "04",
+  "title": "Securite et droits",
+  "file": "demo-04-securite-droits.mp4",
+  "actualInteraction": true,
+  "interfaces": [
+    "VS Code Copilot Chat natif",
+    "GitHub Copilot CLI"
+  ],
+  "slides": false,
+  "syntheticInterface": false,
+  "historicalAnswerReplay": false,
+  "audioStreams": 0,
+  "playbackSpeed": 1,
+  "encodedDurationSeconds": 124.75,
+  "edits": "Hard cuts between genuine live clips. Original typing, model generation and execution retained at real speed.",
+  "scenario": "Fictional workshop data; live prompts and executions, not replayed historical answers.",
+  "fullDecode": "pass",
+  "codec": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "24/1"
+  },
+  "sha256": "39dcda619bed03957e4db55b52247f11ff04b11ae8f90f11dcfe0ae34ced9cd5",
+  "sections": [
+    {
+      "title": "VS Code Copilot Chat natif",
+      "startSeconds": 0,
+      "endSeconds": 72.591,
+      "capture": "theme-04-chat",
+      "sourceManifestSha256": "afc7c0f9a28ad61c80c3667d81a3a4f45b430535dfd5ac6199882f1879514e91",
+      "originalDurationSeconds": 72.591,
+      "retainedRanges": [
+        [
+          0,
+          72.591
+        ]
+      ],
+      "originalFrameCount": 744,
+      "usedFrames": 744
+    },
+    {
+      "title": "CLI : lecture publique puis lecture refusee",
+      "startSeconds": 72.591,
+      "endSeconds": 124.75699999999999,
+      "capture": "theme-04-cli",
+      "sourceManifestSha256": "12ff5f61cdfc6a1df10f4b2085305bc62dff8e7805cdd7c91e442527b8ff3f0a",
+      "originalDurationSeconds": 52.166,
+      "retainedRanges": [
+        [
+          0,
+          52.166
+        ]
+      ],
+      "originalFrameCount": 63,
+      "usedFrames": 63
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Executer regulierement sous supervision</title><style>
+body{background:#07111d;color:#e1eaf4;font:18px system-ui;max-width:1120px;margin:32px auto;padding:24px}
+section{padding:24px 0;border-bottom:1px solid #335}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;background:#0d1b2b;padding:24px}
+code,small{color:#8de9b2}video{width:100%}a{color:#9ab7d4}</style>
+<h1>Executer regulierement sous supervision</h1><p>Relecture guidee de traces reelles. Sans piste audio. Pas une capture live.</p>
+<video controls preload="metadata" src="demo-05-copilot-fr.mp4"></video>
+<p><a href="../README.md">Guide de rejeu</a> | <a href="evidence/manifest.json">Manifeste des preuves</a></p>
+<section><small>PERIMETRE DE LA DEMONSTRATION</small><h2>Executer regulierement sous supervision</h2>
+<p><code>THEME 05 / GitHub Copilot CLI et VS Code</code></p><pre>Demonstration muette : aucune piste audio, aucune voix off.
+Relecture guidee de traces reellement produites par Copilot et les scripts.
+Ce n est pas une capture live de l interface CLI ou VS Code.
+Les exemples volontairement faux et les refus attendus sont etiquetes.
+Le scenario utilise uniquement des donnees et des ressources fictives.
+Prompts et sorties complets : video\evidence. Guide de rejeu : README.md.
+Les gardes deterministes se rejouent sans appel modele avec npm test.</pre><p>Enregistrement 2026-11-30T10:50:44.932Z | 2 session(s) Copilot reelle(s)</p></section>
+<section><small>FICHIER FOURNI, NON EXECUTE A DISTANCE</small><h2>La definition de plateforme reste a publier</h2>
+<p><code>Source : .github\workflows\controlled-agent-report.yml (lignes 1-34)</code></p><pre>name: Controlled Copilot report
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1-5'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controlled-copilot-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Install reviewed CLI release without npm
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'copilot-1.0.117.zip'
+          $directory = Join-Path $env:RUNNER_TEMP 'controlled-copilot'</pre><p>Source locale montree pour le rejeu ; ne pas confondre instructions et enforcement du runtime.</p></section>
+<section><small>ENTREE FICTIVE</small><h2>Un job en lecture seule, sans conversation interactive</h2>
+<p><code>type 05-deploiement-automatisation\job-input.json</code></p><pre>{
+  &quot;application&quot;: &quot;ContosoShip-lab&quot;,
+  &quot;pendingChanges&quot;: 3,
+  &quot;failedChecks&quot;: 1,
+  &quot;rule&quot;: &quot;Toute verification en echec impose une revue humaine. Le job ne deploie rien.&quot;
+}
+</pre><p></p></section>
+<section><small>ECHEC ATTENDU, OBSERVE</small><h2>Une deuxieme instance ne doit pas se superposer</h2>
+<p><code>Demarrer une autre instance sur le meme verrou</code></p><pre>{
+  &quot;blocked&quot;: true,
+  &quot;reason&quot;: &quot;WORKER_ALREADY_RUNNING&quot;
+}</pre><p></p></section>
+<section><small>EXECUTION REELLE</small><h2>Deux executions reelles declenchees par le minuteur</h2>
+<p><code>node 05-deploiement-automatisation\worker.mjs --runs 2 --interval-ms 1000</code></p><pre>{
+  &quot;started&quot;: 2,
+  &quot;completed&quot;: 2,
+  &quot;skippedOverlaps&quot;: 16,
+  &quot;maxConcurrency&quot;: 1,
+  &quot;runs&quot;: [
+    {
+      &quot;index&quot;: 1,
+      &quot;startedAt&quot;: &quot;2026-11-30T10:50:26.921Z&quot;,
+      &quot;endedAt&quot;: &quot;2026-11-30T10:50:34.714Z&quot;,
+      &quot;result&quot;: {
+        &quot;report&quot;: {
+          &quot;application&quot;: &quot;ContosoShip-lab&quot;,
+          &quot;pendingChanges&quot;: 3,
+          &quot;failedChecks&quot;: 1,
+          &quot;requiresHumanReview&quot;: true,
+          &quot;action&quot;: &quot;report-only&quot;
+        },
+        &quot;sessionId&quot;: &quot;e06a2c0a-a179-491e-ad9f-df14d582db8c&quot;
+      }
+    },
+    {
+      &quot;index&quot;: 2,
+      &quot;startedAt&quot;: &quot;2026-11-30T10:50:34.988Z&quot;,
+      &quot;endedAt&quot;: &quot;2026-11-30T10:50:44.879Z&quot;,
+      &quot;result&quot;: {
+        &quot;report&quot;: {
+          &quot;application&quot;: &quot;ContosoShip-lab&quot;,
+          &quot;pendingChanges&quot;: 3,
+          &quot;failedChecks&quot;: 1,
+          &quot;requiresHumanReview&quot;: true,
+          &quot;action&quot;: &quot;report-only&quot;
+        },
+        &quot;sessionId&quot;: &quot;8b33d608-b576-415a-b22a-e3235219e628&quot;
+      }
+    }
+  ]
+}</pre><p></p></section>
+<section><small>SESSION COPILOT REELLE</small><h2>Rapport Copilot reel 1</h2>
+<p><code>copilot -p &lt;tache planifiee, sans outil&gt;</code></p><pre>{&quot;application&quot;:&quot;ContosoShip-lab&quot;,&quot;pendingChanges&quot;:3,&quot;failedChecks&quot;:1,&quot;requiresHumanReview&quot;:true,&quot;action&quot;:&quot;report-only&quot;}</pre><p>Session neuve : e06a2c0a</p></section>
+<section><small>INVENTAIRE ET EVENEMENTS NATIFS</small><h2>Verifier les outils et les resultats reellement observes</h2>
+<p><code>Preuve : video\evidence\scheduled-1.json</code></p><pre>{
+  &quot;sessionId&quot;: &quot;e06a2c0a-a179-491e-ad9f-df14d582db8c&quot;,
+  &quot;availableTools&quot;: [],
+  &quot;toolResults&quot;: []
+}</pre><p>Un refus exige error.code=denied. Une configuration seule ne prouve pas une execution.</p></section>
+<section><small>SESSION COPILOT REELLE</small><h2>Rapport Copilot reel 2</h2>
+<p><code>copilot -p &lt;tache planifiee, sans outil&gt;</code></p><pre>{&quot;application&quot;:&quot;ContosoShip-lab&quot;,&quot;pendingChanges&quot;:3,&quot;failedChecks&quot;:1,&quot;requiresHumanReview&quot;:true,&quot;action&quot;:&quot;report-only&quot;}</pre><p>Session neuve : 8b33d608</p></section>
+<section><small>INVENTAIRE ET EVENEMENTS NATIFS</small><h2>Verifier les outils et les resultats reellement observes</h2>
+<p><code>Preuve : video\evidence\scheduled-2.json</code></p><pre>{
+  &quot;sessionId&quot;: &quot;8b33d608-b576-415a-b22a-e3235219e628&quot;,
+  &quot;availableTools&quot;: [],
+  &quot;toolResults&quot;: []
+}</pre><p>Un refus exige error.code=denied. Une configuration seule ne prouve pas une execution.</p></section>
+<section><small>LIMITE EXPLICITE</small><h2>Le workflow de plateforme est fourni, pas active</h2>
+<p><code>Configurer puis publier .github\workflows\controlled-agent-report.yml</code></p><pre>{
+  &quot;localScheduledRunsExecuted&quot;: 2,
+  &quot;localWorkerStoppedAfterDemo&quot;: true,
+  &quot;hostedWorkflowExecuted&quot;: false,
+  &quot;reason&quot;: &quot;Depot distant vide ; aucun commit/push autorise.&quot;,
+  &quot;prerequisites&quot;: [
+    &quot;Runner GitHub Actions&quot;,
+    &quot;Identite dediee avec licence Copilot&quot;,
+    &quot;Secret COPILOT_BOT_TOKEN&quot;
+  ],
+  &quot;noPersonalTaskSchedulerOrServiceInstalled&quot;: true
+}</pre><p></p></section>
+<section><small>REJEU ET PREUVES</small><h2>Rejouer et verifier, sans faire confiance a la video</h2>
+<p><code>node scripts\run-workshop.mjs --theme 05 --run-id nouveau-05</code></p><pre>Dossier : 05-deploiement-automatisation
+README.md : manipulations CLI et adaptation VS Code, limites incluses.
+video\evidence : prompts, reponses, identifiants de sessions et controles.
+video\replay.html : lecture integrale, sans decoupage en pages.
+video\validation.md : verification des preuves, du codec et de l absence d audio.
+Relecture mise en page : seuls les retours a la ligne et le format JSON sont ajustes.
+Les chemins locaux personnels des prompts sont anonymises ; hashes distincts fournis.
+Les autorisations CLI ne sont pas copiees implicitement dans VS Code.
+Le workflow GitHub Actions est fourni mais n a pas ete execute a distance.
+Aucun commit, aucun push, aucun droit externe modifie.</pre><p>Les traces originales, et non le montage, sont la source de verification.</p></section></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Six d&eacute;monstrations r&eacute;elles GitHub Copilot</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0d1117; color: #f0f6fc; }
+    body { max-width: 1080px; margin: 0 auto; padding: 28px; line-height: 1.6; }
+    a { color: #79c0ff; } a:focus-visible, video:focus-visible { outline: 3px solid #ffa657; outline-offset: 4px; }
+    nav { padding: 16px; border: 1px solid #8b949e; border-radius: 8px; }
+    nav a { display: inline-block; margin-right: 20px; }
+    section { margin-top: 40px; }
+    h1 { line-height: 1.2; } h2 { font-size: 1.35rem; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid #8b949e; }
+    footer { margin-top: 40px; border-top: 1px solid #8b949e; padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GitHub Copilot : six d&eacute;monstrations r&eacute;elles</h1>
+    <p>Vraies manipulations dans Copilot Chat natif de VS Code et Copilot CLI.
+      Sans slides, voix off ni piste audio. R&eacute;ponses et outils ex&eacute;cut&eacute;s pendant le tournage.</p>
+    <nav aria-label="Choisir une d&eacute;monstration">
+      <a href="#theme-01">1. Fiabilit&eacute;</a><a href="#theme-02">2. Harnais</a>
+      <a href="#theme-03">3. Actions</a><a href="#theme-04">4. Droits</a>
+      <a href="#theme-05">5. Automatisation</a><a href="#theme-06">6. MCP</a>
+    </nav>
+  </header>
+  <main>
+    <section id="theme-01">
+      <h2>1. Fiabilit&eacute; des r&eacute;ponses &mdash; 4 min 45</h2>
+      <p>Diagnostic sourc&eacute;, recadrage et quatre essais contr&ocirc;l&eacute;s. L'exemple faux est pr&eacute;par&eacute;, pas une hallucination spontan&eacute;e pr&eacute;tendument observ&eacute;e.</p>
+      <video controls preload="metadata" aria-label="Fiabilit&eacute; des r&eacute;ponses : capture r&eacute;elle" src="demo-01-fiabilite-reponses.mp4"></video>
+      <p><a href="demo-01-fiabilite-reponses.mp4">Ouvrir le MP4</a> &middot; <a href="demo-01-fiabilite-reponses.mp4.json">Provenance et chapitres</a></p>
+    </section>
+    <section id="theme-02">
+      <h2>2. Harnais de validation &mdash; 3 min 16</h2>
+      <p>Un exemple annonc&eacute; comme faux est rejet&eacute; ; la vraie sortie Copilot passe le harnais.</p>
+      <video controls preload="metadata" aria-label="Harnais de validation : capture r&eacute;elle" src="demo-02-harnais-validation.mp4"></video>
+      <p><a href="demo-02-harnais-validation.mp4">Ouvrir le MP4</a> &middot; <a href="demo-02-harnais-validation.mp4.json">Provenance et chapitres</a></p>
+    </section>
+    <section id="theme-03">
+      <h2>3. Contr&ocirc;le des actions &mdash; 4 min 17</h2>
+      <p>Confirmation refus&eacute;e dans Chat, refus technique dans le CLI, accord exig&eacute; sur une empreinte exacte.
+        L'op&eacute;rateur refuse le nouveau plan : aucun changement appliqu&eacute;.</p>
+      <video controls preload="metadata" aria-label="Contr&ocirc;le des actions : capture r&eacute;elle" src="demo-03-controle-actions.mp4"></video>
+      <p><a href="demo-03-controle-actions.mp4">Ouvrir le MP4</a> &middot; <a href="demo-03-controle-actions.mp4.json">Provenance et chapitres</a></p>
+    </section>
+    <section id="theme-04">
+      <h2>4. S&eacute;curit&eacute; et droits &mdash; 2 min 05</h2>
+      <p>Lecture publique autoris&eacute;e puis lecture prot&eacute;g&eacute;e refus&eacute;e. Aucune modification des ACL ou droits r&eacute;els.</p>
+      <video controls preload="metadata" aria-label="S&eacute;curit&eacute; et droits : capture r&eacute;elle" src="demo-04-securite-droits.mp4"></video>
+      <p><a href="demo-04-securite-droits.mp4">Ouvrir le MP4</a> &middot; <a href="demo-04-securite-droits.mp4.json">Provenance et chapitres</a></p>
+    </section>
+    <section id="theme-05">
+      <h2>5. Automatisation supervis&eacute;e &mdash; 2 min 26</h2>
+      <p>Deux jobs r&eacute;els, verrou anti-chevauchement et arr&ecirc;t born&eacute;. Le workflow h&eacute;berg&eacute; est fourni, pas d&eacute;ploy&eacute;.</p>
+      <video controls preload="metadata" aria-label="Automatisation supervis&eacute;e : capture r&eacute;elle" src="demo-05-automatisation.mp4"></video>
+      <p><a href="demo-05-automatisation.mp4">Ouvrir le MP4</a> &middot; <a href="demo-05-automatisation.mp4.json">Provenance et chapitres</a></p>
+    </section>
+    <section id="theme-06">
+      <h2>6. MCP et int&eacute;grations &mdash; 3 min 17</h2>
+      <p>Skill charg&eacute;e dans Chat, inventaires natifs, diagnostic 401 puis deux appels MCP dans le CLI.
+        Serveur m&eacute;tier fictif local ; OAuth d'entreprise non test&eacute;.</p>
+      <video controls preload="metadata" aria-label="MCP et int&eacute;grations : capture r&eacute;elle" src="demo-06-mcp-integrations.mp4"></video>
+      <p><a href="demo-06-mcp-integrations.mp4">Ouvrir le MP4</a> &middot; <a href="demo-06-mcp-integrations.mp4.json">Provenance et chapitres</a></p>
+    </section>
+  </main>
+  <footer>
+    <p>Captures 1920 &times; 1080, H.264, 24 images/s, sans audio. Manipulations pilot&eacute;es pour le tournage ;
+      r&eacute;ponses r&eacute;ellement g&eacute;n&eacute;r&eacute;es par Copilot. Donn&eacute;es enti&egrave;rement fictives.
+      Seule une longue attente de d&eacute;cision humaine du th&egrave;me 3 est raccourcie.</p>
+    <p><a href="preuves.json">Contr&ocirc;les constat&eacute;s</a> &middot; <a href="../README.md">Guides et limites</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[
+  {"id":"commande-60","subtotalCents":6000,"mode":"standard"},
+  {"id":"frontiere-basse","subtotalCents":7999,"mode":"standard"},
+  {"id":"frontiere-incluse","subtotalCents":8000,"mode":"standard"},
+  {"id":"express","subtotalCents":6000,"mode":"express"},
+  {"id":"international","question":"Quel delai international ?"}
+]

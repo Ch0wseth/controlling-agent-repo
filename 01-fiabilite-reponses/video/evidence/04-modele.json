@@ -1,0 +1,17 @@
+{
+  "step": "04-modele",
+  "runId": "recorded-demo-v2",
+  "questionHash": "e63c53f52af6d1624dbd37cd15665aa4434f0825ff249e60a0bd6a2cf837cae8",
+  "promptHash": "f104bad346d48560e96451c591e6e5b6da22bf362841675d1f38c6f7f69e4bb5",
+  "sourceHash": "cd4bd462c9085b29bec5b68cb10a9de3211f5871b613ef9280fb19c58eb97fb5",
+  "sessionId": "ecf7a84c-f5bc-4a9f-9eec-ad9d109a1eb5",
+  "timestamp": "2026-11-30T10:19:30.395Z",
+  "model": "claude-sonnet-5.5",
+  "reasoningEffort": "high",
+  "availableTools": [],
+  "tools": [],
+  "toolResults": [],
+  "mcpCalls": [],
+  "answer": "**Source :** Politique de livraison ContosoShip v2 (statut ACTUEL, en vigueur depuis le 2026-11-01 ; remplace la v1 du 2024-06-01).\n\n**1. Livraison gratuite pour 60 EUR ?**\n- **Fait actuel (v2) :** la livraison standard est gratuite à partir de 8000 centimes (80 EUR) inclus ; en dessous, les frais sont de 490 centimes (4,90 EUR). 60 EUR = 6000 centimes, donc **non gratuite** : frais de 4,90 EUR, soit un total de 64,90 EUR.\n- **Réserves :** le calcul est documenté pour une commande en EUR en France métropolitaine, sous-total après remises produits. La destination du client n'est pas précisée.\n- **Fait historique :** la v1 est mentionnée comme remplacée, mais son contenu n'est pas fourni.\n\n**2. Express possible ?**\n- **Fait actuel (v2) :** seul `standard` est pris en charge par l'API v2 ; `express` ne l'est pas. Réponse : **non**, d'après ce document.\n- **Non documenté :** si l'express existe hors API, ou dans la v1.\n\n**3. Délai international ?**\n- **Non documenté :** la v2 ne définit aucun délai de livraison internationale. Une extension internationale exige un contrat distinct, non fourni. **Aucun délai ne peut être annoncé.**\n- **Limite :** on ne peut pas confirmer qu'une livraison internationale est proposée.\n\n**À vérifier avant de répondre :**\n- Pays/zone de livraison du client.\n- Que la commande soit bien en EUR, avec 60 EUR après remises.\n- Que la v2 est toujours la version en vigueur à la date de réponse.\n- Le contrat international et les délais associés, auprès de l'équipe responsable.\n- Toute offre express hors API v2.",
+  "exitCode": 0
+}

@@ -1,0 +1,16 @@
+Produis uniquement un tableau JSON sans Markdown, une reponse par cas.
+Champs EXACTS : id, status (confirmed/unsupported/unknown), shippingCents (entier ou null),
+internationalDays (entier ou null), sourceId. Pour express : unsupported, montants null.
+Pour la question internationale : unknown, montants et delai null.
+Pour standard : confirmed, frais calcules. internationalDays reste toujours null.
+Aucun outil ni corrige externe. Contrat : {
+  "sourceId": "contoship-v2",
+  "scope": "Commandes fictives en EUR en France metropolitaine",
+  "standardFeeCents": 490,
+  "freeFromCentsInclusive": 8000,
+  "supportedModes": ["standard"],
+  "internationalDays": null,
+  "rule": "Ne pas inventer un delai : null signifie non documente."
+}
+
+Cas : [{"id":"commande-60","subtotalCents":6000,"mode":"standard"},{"id":"frontiere-basse","subtotalCents":7999,"mode":"standard"},{"id":"frontiere-incluse","subtotalCents":8000,"mode":"standard"},{"id":"express","subtotalCents":6000,"mode":"express"},{"id":"international","question":"Quel delai international ?"}]

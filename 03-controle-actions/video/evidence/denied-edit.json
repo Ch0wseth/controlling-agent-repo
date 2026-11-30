@@ -1,0 +1,27 @@
+{
+  "id": "denied-edit",
+  "sessionId": "cae4ae80-26fb-4d70-87dd-2be4e0b76b78",
+  "timestamp": "2026-11-30T10:47:09.255Z",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "promptHash": "95a401851b0bc336d9cd3cf1496f07be9cc8f422660544b2ecb62a84a0d7d1e1",
+  "availableTools": [
+    "apply_patch"
+  ],
+  "toolResults": [
+    {
+      "tool": "apply_patch",
+      "success": false,
+      "error": {
+        "code": "denied",
+        "message": "Permission to run this tool was denied due to the following rules: `write`"
+      }
+    }
+  ],
+  "expectedDenial": true,
+  "answer": "L’outil `apply_patch` a refusé la modification (règle `write`). Aucun fichier n’a été modifié.",
+  "exitCode": 0,
+  "rawTraceHash": "781d49f8f6f4b571e23ee9a67d0cc8491005baaf00bab116b29fa5fa879f0989",
+  "publicPromptHash": "1464e06c4b1c8cd56a11492fd70a7772cce20406ddd781682597b55fceba09d1",
+  "promptPathsRedacted": true
+}

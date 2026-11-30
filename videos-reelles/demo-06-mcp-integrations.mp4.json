@@ -1,0 +1,78 @@
+{
+  "status": "complete-real-capture",
+  "theme": "06",
+  "title": "MCP et integrations",
+  "file": "demo-06-mcp-integrations.mp4",
+  "actualInteraction": true,
+  "interfaces": [
+    "VS Code Copilot Chat natif",
+    "GitHub Copilot CLI"
+  ],
+  "slides": false,
+  "syntheticInterface": false,
+  "historicalAnswerReplay": false,
+  "audioStreams": 0,
+  "playbackSpeed": 1,
+  "encodedDurationSeconds": 197.291667,
+  "edits": "Hard cuts between genuine live clips. Original typing, model generation and execution retained at real speed.",
+  "scenario": "Fictional workshop data; live prompts and executions, not replayed historical answers.",
+  "fullDecode": "pass",
+  "codec": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "24/1"
+  },
+  "sha256": "c805935577672d6ceec5625802cfd5e3a8e04060764cbb97a5e985df65239747",
+  "sections": [
+    {
+      "title": "VS Code : choix des integrations et personnalisations",
+      "startSeconds": 0,
+      "endSeconds": 98.31,
+      "capture": "theme-06-chat",
+      "sourceManifestSha256": "85743fb8d909ddf03e1e14438948a56b444f3e3ad03e9c120b4f2d9fafe8a66c",
+      "originalDurationSeconds": 98.31,
+      "retainedRanges": [
+        [
+          0,
+          98.31
+        ]
+      ],
+      "originalFrameCount": 498,
+      "usedFrames": 498
+    },
+    {
+      "title": "Diagnostic HTTP reel et inventaire natif",
+      "startSeconds": 98.31,
+      "endSeconds": 156.892,
+      "capture": "theme-06-probe-v2",
+      "sourceManifestSha256": "ef3a51ce788567fe1f6c4eae6e0336ccadab7f5e377ca49f4e03fc7034d60d5d",
+      "originalDurationSeconds": 58.582,
+      "retainedRanges": [
+        [
+          0,
+          58.582
+        ]
+      ],
+      "originalFrameCount": 324,
+      "usedFrames": 324
+    },
+    {
+      "title": "CLI : appels MCP metier reels",
+      "startSeconds": 156.892,
+      "endSeconds": 197.309,
+      "capture": "theme-06-cli",
+      "sourceManifestSha256": "d1bcd61cbfd6dcf174a8efe9ff8bb173682e186c8d1dcc3c560f98b7310c9260",
+      "originalDurationSeconds": 40.417,
+      "retainedRanges": [
+        [
+          0,
+          40.417
+        ]
+      ],
+      "originalFrameCount": 78,
+      "usedFrames": 78
+    }
+  ]
+}

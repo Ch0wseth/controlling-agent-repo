@@ -1,0 +1,116 @@
+
+> controlling-agent-repo@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: given subtotal 6000 when quoting then shipping is 490
+ok 1 - given subtotal 6000 when quoting then shipping is 490
+  ---
+  duration_ms: 2.6656
+  type: 'test'
+  ...
+# Subtest: given subtotal 7999 when quoting then shipping is 490
+ok 2 - given subtotal 7999 when quoting then shipping is 490
+  ---
+  duration_ms: 0.1436
+  type: 'test'
+  ...
+# Subtest: given subtotal 8000 when quoting then shipping is 0
+ok 3 - given subtotal 8000 when quoting then shipping is 0
+  ---
+  duration_ms: 0.0918
+  type: 'test'
+  ...
+# Subtest: given subtotal 8001 when quoting then shipping is 0
+ok 4 - given subtotal 8001 when quoting then shipping is 0
+  ---
+  duration_ms: 0.0752
+  type: 'test'
+  ...
+# Subtest: given unsupported express when quoting then it is rejected
+ok 5 - given unsupported express when quoting then it is rejected
+  ---
+  duration_ms: 0.5413
+  type: 'test'
+  ...
+# Subtest: given unsupported priority when quoting then it is rejected
+ok 6 - given unsupported priority when quoting then it is rejected
+  ---
+  duration_ms: 0.0958
+  type: 'test'
+  ...
+# Subtest: given invalid amount -1 when quoting then it is rejected
+ok 7 - given invalid amount -1 when quoting then it is rejected
+  ---
+  duration_ms: 0.2048
+  type: 'test'
+  ...
+# Subtest: given invalid amount 1.5 when quoting then it is rejected
+ok 8 - given invalid amount 1.5 when quoting then it is rejected
+  ---
+  duration_ms: 0.0777
+  type: 'test'
+  ...
+# Subtest: given invalid amount 6000 when quoting then it is rejected
+ok 9 - given invalid amount 6000 when quoting then it is rejected
+  ---
+  duration_ms: 0.2743
+  type: 'test'
+  ...
+# Subtest: given invalid amount NaN when quoting then it is rejected
+ok 10 - given invalid amount NaN when quoting then it is rejected
+  ---
+  duration_ms: 0.3151
+  type: 'test'
+  ...
+# Subtest: given invalid amount Infinity when quoting then it is rejected
+ok 11 - given invalid amount Infinity when quoting then it is rejected
+  ---
+  duration_ms: 0.1378
+  type: 'test'
+  ...
+# Subtest: given invalid amount 9007199254740992 when quoting then it is rejected
+ok 12 - given invalid amount 9007199254740992 when quoting then it is rejected
+  ---
+  duration_ms: 0.07
+  type: 'test'
+  ...
+# Subtest: given a model table when preparing video then all cells remain readable without paraphrase
+ok 13 - given a model table when preparing video then all cells remain readable without paraphrase
+  ---
+  duration_ms: 1.4327
+  type: 'test'
+  ...
+# Subtest: given ordinary text with pipes when preparing video then it remains unchanged
+ok 14 - given ordinary text with pipes when preparing video then it remains unchanged
+  ---
+  duration_ms: 0.1896
+  type: 'test'
+  ...
+# Subtest: given noisy events when extracting then only shareable evidence remains
+ok 15 - given noisy events when extracting then only shareable evidence remains
+  ---
+  duration_ms: 2.0705
+  type: 'test'
+  ...
+# Subtest: given a claimed answer but a failed tool when extracting then verification fails
+ok 16 - given a claimed answer but a failed tool when extracting then verification fails
+  ---
+  duration_ms: 0.5183
+  type: 'test'
+  ...
+# Subtest: given an incomplete or failed session when extracting then it fails explicitly
+ok 17 - given an incomplete or failed session when extracting then it fails explicitly
+  ---
+  duration_ms: 0.2185
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 206.1632

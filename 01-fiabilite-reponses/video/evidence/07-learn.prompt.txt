@@ -1,0 +1,6 @@
+Verifie avec le MCP microsoft-learn, puis ouvre la page officielle pertinente :
+Le parametre -AsHashtable de ConvertFrom-Json est-il disponible dans Windows PowerShell 5.1 ?
+Distingue Windows PowerShell 5.1 et PowerShell 7. Cite une URL Microsoft Learn
+et la version ou le parametre a ete ajoute. Aucun script a executer ou fichier a editer.
+Si le MCP est indisponible, dis-le ; ne pretends pas avoir verifie.
+Reponds en francais en moins de 160 mots.

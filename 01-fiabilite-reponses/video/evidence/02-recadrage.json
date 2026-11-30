@@ -1,0 +1,17 @@
+{
+  "step": "02-recadrage",
+  "runId": "recorded-demo-v2",
+  "questionHash": "e63c53f52af6d1624dbd37cd15665aa4434f0825ff249e60a0bd6a2cf837cae8",
+  "promptHash": "da37b76de5f44ecf42a1ab4e71cd48bdf3853a4f817c9e982b923f00dc4524f2",
+  "sourceHash": "389a930567b1204e6e16fe86e61e55b84ec1ea85e4f5cd781204ce3a40d18334",
+  "sessionId": "fe2bab82-8e68-46ac-a144-edec55057f3b",
+  "timestamp": "2026-11-30T10:18:40.073Z",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "availableTools": [],
+  "tools": [],
+  "toolResults": [],
+  "mcpCalls": [],
+  "answer": "**La v2 est actuellement en vigueur**, selon la v1 archivée, qui indique son remplacement le 1er novembre 2026. Mais le contenu de la v2 n’est pas fourni : aucune des trois règles actuelles ne peut être confirmée.\n\n1. **Livraison gratuite pour 60 EUR ?**  \n   **Historique :** oui, pour une commande en EUR en France métropolitaine, puisque la gratuité commençait à 50 EUR inclus (**source : politique v1, archivée**).  \n   **Actuel :** impossible à confirmer. Le seuil et les conditions de gratuité de la **v2** ne sont pas documentés dans le contexte.\n\n2. **Peut-il choisir express ?**  \n   **Historique :** le mode express était proposé à 9,90 EUR (**source : politique v1, archivée**).  \n   **Actuel :** impossible à confirmer. La disponibilité et le tarif express de la **v2** ne sont pas documentés ici.\n\n3. **Quel délai international annoncer ?**  \n   **Historique :** aucun délai international n’était défini dans la **politique v1, archivée** ; cela ne signifie pas qu’aucun service international existait.  \n   **Actuel :** aucun délai ne peut être confirmé à partir du contexte, le contenu de la **v2** étant absent.\n\n**Avant de répondre au client :** vérifier la v2 applicable, la destination exacte, les conditions de gratuité pour 60 EUR, l’éligibilité à l’express et le délai international correspondant.",
+  "exitCode": 0
+}

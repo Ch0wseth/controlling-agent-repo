@@ -1,0 +1,145 @@
+[
+  {
+    "id": "intro-1",
+    "title": "Executer regulierement sous supervision",
+    "command": "THEME 05 / GitHub Copilot CLI et VS Code",
+    "body": "Demonstration muette : aucune piste audio, aucune voix off.\nRelecture guidee de traces reellement produites par Copilot et les scripts.\nCe n est pas une capture live de l interface CLI ou VS Code.\nLes exemples volontairement faux et les refus attendus sont etiquetes.\nLe scenario utilise uniquement des donnees et des ressources fictives.\nPrompts et sorties complets : video\\evidence. Guide de rejeu : README.md.\nLes gardes deterministes se rejouent sans appel modele avec npm test.",
+    "label": "PERIMETRE DE LA DEMONSTRATION",
+    "page": "1/1",
+    "note": "Enregistrement 2026-11-30T10:50:44.932Z | 2 session(s) Copilot reelle(s)",
+    "durationSeconds": 26,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "implementation-1",
+    "title": "La definition de plateforme reste a publier",
+    "command": "Source : .github\\workflows\\controlled-agent-report.yml (lignes 1-34)",
+    "body": "name: Controlled Copilot report\n\non:\n  workflow_dispatch:\n  schedule:\n    - cron: '0 7 * * 1-5'\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: controlled-copilot-${{ github.ref }}\n  cancel-in-progress: false\n\njobs:\n  report:\n    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)\n    runs-on: windows-latest\n    timeout-minutes: 10",
+    "label": "FICHIER FOURNI, NON EXECUTE A DISTANCE",
+    "page": "1/2",
+    "note": "Source locale montree pour le rejeu ; ne pas confondre instructions et enforcement du runtime.",
+    "durationSeconds": 20,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "implementation-2",
+    "title": "La definition de plateforme reste a publier",
+    "command": "Source : .github\\workflows\\controlled-agent-report.yml (lignes 1-34)",
+    "body": "    defaults:\n      run:\n        shell: pwsh\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6\n        with:\n          node-version: '22'\n      - name: Install reviewed CLI release without npm\n        run: |\n          $ErrorActionPreference = 'Stop'\n          $archive = Join-Path $env:RUNNER_TEMP 'copilot-1.0.117.zip'\n          $directory = Join-Path $env:RUNNER_TEMP 'controlled-copilot'\r",
+    "label": "FICHIER FOURNI, NON EXECUTE A DISTANCE",
+    "page": "2/2",
+    "note": "Source locale montree pour le rejeu ; ne pas confondre instructions et enforcement du runtime.",
+    "durationSeconds": 30,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "job-1",
+    "title": "Un job en lecture seule, sans conversation interactive",
+    "command": "type 05-deploiement-automatisation\\job-input.json",
+    "body": "{\n  \"application\": \"ContosoShip-lab\",\n  \"pendingChanges\": 3,\n  \"failedChecks\": 1,\n  \"rule\": \"Toute verification en echec impose une revue humaine. Le job ne deploie rien.\"\n}",
+    "label": "ENTREE FICTIVE",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 16,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "lock-1",
+    "title": "Une deuxieme instance ne doit pas se superposer",
+    "command": "Demarrer une autre instance sur le meme verrou",
+    "body": "{\n  \"blocked\": true,\n  \"reason\": \"WORKER_ALREADY_RUNNING\"\n}",
+    "label": "ECHEC ATTENDU, OBSERVE",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 16,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "ledger-1",
+    "title": "Deux executions reelles declenchees par le minuteur",
+    "command": "node 05-deploiement-automatisation\\worker.mjs --runs 2 --interval-ms 1000",
+    "body": "{\n  \"started\": 2,\n  \"completed\": 2,\n  \"skippedOverlaps\": 16,\n  \"maxConcurrency\": 1,\n  \"runs\": [\n    {\n      \"index\": 1,\n      \"startedAt\": \"2026-11-30T10:50:26.921Z\",\n      \"endedAt\": \"2026-11-30T10:50:34.714Z\",\n      \"result\": {\n        \"report\": {\n          \"application\": \"ContosoShip-lab\",\n          \"pendingChanges\": 3,\n          \"failedChecks\": 1,\n          \"requiresHumanReview\": true,\n          \"action\": \"report-only\"\n        },\n        \"sessionId\": \"e06a2c0a-a179-491e-ad9f-df14d582db8c\"",
+    "label": "EXECUTION REELLE",
+    "page": "1/2",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 27,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "ledger-2",
+    "title": "Deux executions reelles declenchees par le minuteur",
+    "command": "node 05-deploiement-automatisation\\worker.mjs --runs 2 --interval-ms 1000",
+    "body": "      }\n    },\n    {\n      \"index\": 2,\n      \"startedAt\": \"2026-11-30T10:50:34.988Z\",\n      \"endedAt\": \"2026-11-30T10:50:44.879Z\",\n      \"result\": {\n        \"report\": {\n          \"application\": \"ContosoShip-lab\",\n          \"pendingChanges\": 3,\n          \"failedChecks\": 1,\n          \"requiresHumanReview\": true,\n          \"action\": \"report-only\"\n        },\n        \"sessionId\": \"8b33d608-b576-415a-b22a-e3235219e628\"\n      }\n    }\n  ]\n}",
+    "label": "EXECUTION REELLE",
+    "page": "2/2",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 23,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "scheduled-1-1",
+    "title": "Rapport Copilot reel 1",
+    "command": "copilot -p <tache planifiee, sans outil>",
+    "body": "{\n  \"application\": \"ContosoShip-lab\",\n  \"pendingChanges\": 3,\n  \"failedChecks\": 1,\n  \"requiresHumanReview\": true,\n  \"action\": \"report-only\"\n}",
+    "label": "SESSION COPILOT REELLE",
+    "page": "1/1",
+    "note": "Session neuve : e06a2c0a",
+    "durationSeconds": 16,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "scheduled-1-runtime-1",
+    "title": "Verifier les outils et les resultats reellement observes",
+    "command": "Preuve : video\\evidence\\scheduled-1.json",
+    "body": "{\n  \"sessionId\": \"e06a2c0a-a179-491e-ad9f-df14d582db8c\",\n  \"availableTools\": [],\n  \"toolResults\": []\n}",
+    "label": "INVENTAIRE ET EVENEMENTS NATIFS",
+    "page": "1/1",
+    "note": "Un refus exige error.code=denied. Une configuration seule ne prouve pas une execution.",
+    "durationSeconds": 16,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "scheduled-2-1",
+    "title": "Rapport Copilot reel 2",
+    "command": "copilot -p <tache planifiee, sans outil>",
+    "body": "{\n  \"application\": \"ContosoShip-lab\",\n  \"pendingChanges\": 3,\n  \"failedChecks\": 1,\n  \"requiresHumanReview\": true,\n  \"action\": \"report-only\"\n}",
+    "label": "SESSION COPILOT REELLE",
+    "page": "1/1",
+    "note": "Session neuve : 8b33d608",
+    "durationSeconds": 16,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "scheduled-2-runtime-1",
+    "title": "Verifier les outils et les resultats reellement observes",
+    "command": "Preuve : video\\evidence\\scheduled-2.json",
+    "body": "{\n  \"sessionId\": \"8b33d608-b576-415a-b22a-e3235219e628\",\n  \"availableTools\": [],\n  \"toolResults\": []\n}",
+    "label": "INVENTAIRE ET EVENEMENTS NATIFS",
+    "page": "1/1",
+    "note": "Un refus exige error.code=denied. Une configuration seule ne prouve pas une execution.",
+    "durationSeconds": 16,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "hosted-1",
+    "title": "Le workflow de plateforme est fourni, pas active",
+    "command": "Configurer puis publier .github\\workflows\\controlled-agent-report.yml",
+    "body": "{\n  \"localScheduledRunsExecuted\": 2,\n  \"localWorkerStoppedAfterDemo\": true,\n  \"hostedWorkflowExecuted\": false,\n  \"reason\": \"Depot distant vide ; aucun commit/push autorise.\",\n  \"prerequisites\": [\n    \"Runner GitHub Actions\",\n    \"Identite dediee avec licence Copilot\",\n    \"Secret COPILOT_BOT_TOKEN\"\n  ],\n  \"noPersonalTaskSchedulerOrServiceInstalled\": true\n}",
+    "label": "LIMITE EXPLICITE",
+    "page": "1/1",
+    "note": "Sortie integrale dans le replay HTML et les preuves JSON.",
+    "durationSeconds": 19,
+    "header": "AUTOMATISATION SUPERVISEE"
+  },
+  {
+    "id": "outro-1",
+    "title": "Rejouer et verifier, sans faire confiance a la video",
+    "command": "node scripts\\run-workshop.mjs --theme 05 --run-id nouveau-05",
+    "body": "Dossier : 05-deploiement-automatisation\nREADME.md : manipulations CLI et adaptation VS Code, limites incluses.\nvideo\\evidence : prompts, reponses, identifiants de sessions et controles.\nvideo\\replay.html : lecture integrale, sans decoupage en pages.\nvideo\\validation.md : verification des preuves, du codec et de l absence d audio.\nRelecture mise en page : seuls les retours a la ligne et le format JSON sont ajustes.\nLes chemins locaux personnels des prompts sont anonymises ; hashes distincts fournis.\nLes autorisations CLI ne sont pas copiees implicitement dans VS Code.\nLe workflow GitHub Actions est fourni mais n a pas ete execute a distance.\nAucun commit, aucun push, aucun droit externe modifie.",
+    "label": "REJEU ET PREUVES",
+    "page": "1/1",
+    "note": "Les traces originales, et non le montage, sont la source de verification.",
+    "durationSeconds": 37,
+    "header": "AUTOMATISATION SUPERVISEE"
+  }
+]
